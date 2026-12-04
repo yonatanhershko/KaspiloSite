@@ -175,7 +175,7 @@
     <span class="eyebrow">ארכיטקטורה</span>
     <h2 id="arch-title">איך הכול <em>מתחבר</em>.</h2>
     <p class="lead" style="margin:0">האפליקציה והדשבורד מדברים עם אותו Supabase. ההרשאות נאכפות במסד הנתונים עצמו, לא בקוד הלקוח.</p>
-    <img src="assets/architecture.svg" alt="תרשים הארכיטקטורה של כספילו: אפליקציית Expo ודשבורד Next.js מתחברים לאותו Supabase (התחברות, Edge Functions, API, משימות יומיות ו-PostgreSQL עם RLS). מנויים דרך RevenueCat, התראות פוש דרך Expo Push ל-APNs ול-Firebase, ובנייה ופריסה דרך GitHub Actions ו-EAS" width="1280" height="980" loading="lazy" decoding="async">
+    <img src="assets/architecture.svg" alt="תרשים הארכיטקטורה של כספילו: אפליקציית Expo ודשבורד Next.js מתחברים לאותו Supabase (התחברות, Edge Functions, API, משימות יומיות ו-PostgreSQL עם RLS). מנויים דרך RevenueCat, התראות פוש דרך Expo Push ל-APNs ול-Firebase, ובנייה ופריסה דרך GitHub Actions ו-EAS" width="1280" height="884" loading="lazy" decoding="async">
     <div class="facts">
       <div><h3>אבטחה ברמת השורה</h3><p>מדיניות RLS על כל טבלה: אף אחד לא קורא מידע שלא שלו. טבלאות הכסף בודקות גם שיש מנוי פעיל.</p></div>
       <div><h3>משימות מתוזמנות</h3><p>pg_cron רץ כל יום: מנויים שפגו נסגרים, תזכורות חידוש יוצאות כפוש, והאנליטיקה מתעדכנת.</p></div>

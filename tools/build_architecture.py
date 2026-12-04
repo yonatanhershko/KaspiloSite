@@ -2,14 +2,9 @@
 import sys
 from html import escape
 
-W, H = 1280, 980
+W, H = 1280, 884
 o = []
 def add(s): o.append(s)
-
-def esc(s):
-    # **bold** segments become dark bold tspans
-    parts = s.split('**')
-    return ''.join(f'<tspan font-weight="700" fill="#2E3D38">{escape(p)}</tspan>' if i % 2 else escape(p) for i, p in enumerate(parts))
 
 def group(x, y, w, h, title, sub, dark=False):
     head = '#2E3D38' if dark else '#4A7C6F'
@@ -19,15 +14,14 @@ def group(x, y, w, h, title, sub, dark=False):
     add(f'<text x="{x+22}" y="{y+26}" class="group">{escape(title)}</text>')
     add(f'<text x="{x+22}" y="{y+45}" class="groupsub">{escape(sub)}</text>')
 
-def card(x, y, w, h, title, lines=(), tag=None, step=18, cls='card'):
+def card(x, y, w, h, title, tag=None, cls='card'):
+    """Title-only card; the title sits in the vertical middle (under the tag, if any)."""
     add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" class="{cls}"/>')
-    ty = y + 23
     if tag:
-        add(f'<text x="{x+16}" y="{y+22}" class="tag">{escape(tag)}</text>')
-        ty = y + 43
-    add(f'<text x="{x+16}" y="{ty}" class="title">{escape(title)}</text>')
-    for i, l in enumerate(lines):
-        add(f'<text x="{x+16}" y="{ty+21+i*step}" class="body">{esc(l)}</text>')
+        add(f'<text x="{x+16}" y="{y + h/2 - 6:.0f}" class="tag">{escape(tag)}</text>')
+        add(f'<text x="{x+16}" y="{y + h/2 + 16:.0f}" class="title">{escape(title)}</text>')
+    else:
+        add(f'<text x="{x+16}" y="{y + h/2 + 5:.0f}" class="title">{escape(title)}</text>')
 
 def arrow(x1, y, x2, label=None, lx=None, accent=False, dashed=False, pill=False):
     color = '#C9804F' if accent else '#4A7C6F'
@@ -68,76 +62,39 @@ add(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}
   <text x="40" y="78" class="sub">One Supabase backend behind the mobile app and the admin dashboard. Row Level Security on every table.</text>''')
 
 # ---------- left: mobile app ----------
-group(40, 104, 360, 460, 'Mobile app', 'Expo SDK 58 · React Native · TypeScript · iOS + Android')
-mob = [
-    ('Screens', 'Expo Router · NativeWind · he / en / es, RTL'),
-    ('Sign-in', 'Email + password · Google · Apple'),
-    ('React Query + offline', 'Cache on the phone, writes queued offline'),
-    ('AsyncStorage', 'Session, theme, language, last wallet'),
-    ('Local notifications', 'Inactivity reminders, no server needed'),
-    ('In-app purchases', 'RevenueCat SDK · monthly / yearly + trial'),
-]
-for i, (t, b) in enumerate(mob):
-    card(58, 174 + i * 64, 324, 54, t, [b])
+group(40, 104, 360, 424, 'Mobile app', 'Expo SDK 58 · React Native · TypeScript · iOS + Android')
+for i, t in enumerate(['Screens', 'Sign-in', 'React Query + offline', 'AsyncStorage', 'Local notifications', 'In-app purchases']):
+    card(58, 174 + i * 58, 324, 48, t)
 
 # ---------- left: admin dashboard ----------
-group(40, 592, 360, 182, 'Admin dashboard', 'Next.js 16 · React · Tailwind · Vercel')
-card(58, 662, 164, 96, 'Users & access', ['Status, expiry,', 'access grants,', 'block, delete'])
-card(236, 662, 146, 96, 'Analytics', ['Active, fading,', 'inactive users,', 'store subs'])
+group(40, 548, 360, 134, 'Admin dashboard', 'Next.js 16 · React · Tailwind · Vercel')
+card(58, 618, 164, 48, 'Users & access')
+card(236, 618, 146, 48, 'Analytics')
 
 # ---------- middle ----------
-card(470, 104, 320, 104, 'Shared packages', ['**@kaspilo/shared**  money, periods, types', '**@kaspilo/tokens**  one design system', 'Used by mobile + web (light / dark)'], step=19)
-card(470, 222, 320, 122, 'RevenueCat', ['App Store + Google Play subscriptions', 'Checks receipts, gets store events', 'Webhook → Supabase sets access'], tag='PAYMENTS', cls='card-accent')
-# push
-add('<rect x="470" y="446" width="320" height="160" rx="18" class="card"/>')
-add('<text x="488" y="474" class="title">Expo Push Service</text>')
-add('<text x="488" y="495" class="body">One API, sends to both platforms</text>')
-card(488, 512, 134, 78, 'Apple APNs', ['iPhone push', 'key made by EAS'])
-card(638, 512, 134, 78, 'Firebase FCM', ['Android push', 'FCM v1'], cls='card-accent')
-# money rule
-card(470, 690, 320, 84, 'Money is never a float', ['Integers in agorot / cents,', 'formatted in one place'])
+card(470, 140, 320, 76, 'RevenueCat', tag='PAYMENTS', cls='card-accent')
+add('<rect x="470" y="470" width="320" height="112" rx="18" class="card"/>')
+add('<text x="488" y="500" class="title">Expo Push Service</text>')
+card(488, 516, 134, 48, 'Apple APNs')
+card(638, 516, 134, 48, 'Firebase FCM', cls='card-accent')
 
 # ---------- right: Supabase ----------
-group(850, 104, 390, 670, 'Supabase', 'Backend · separate dev and prod projects', dark=True)
-card(868, 174, 354, 60, 'Auth', ['Email + password, Google, Apple · code reset'])
-card(868, 244, 354, 100, 'Edge Functions (Deno)', [
-    '**auth-password**  pepper, 5-try lock, leak check',
-    '**revenuecat-webhook / sync**  recompute access',
-    '**apple-revoke**  on account delete'], step=19)
-card(868, 354, 354, 82, 'API · PostgREST + RPC', ['Totals RPCs, request limits per user', 'Admin RPCs check is_admin() first'])
-card(868, 446, 354, 116, 'pg_cron · daily jobs (UTC)', [
-    '**00:05**  expired plans lose access',
-    '**00:20**  clean old store webhooks',
-    '**08:00**  renewal reminders via pg_net',
-    '**23:30**  analytics rollup'])
-card(868, 572, 354, 186, 'PostgreSQL + Row Level Security', [
-    'profiles · user_settings · wallets · cards',
-    'categories · transactions · recurring_rules',
-    'goals · goal_deposits · push_tokens',
-    'store_subscriptions · analytics_*',
-    '',
-    '**Each user sees only their own rows.**',
-    'Money tables also need has_access().',
-    'Up to 4 wallets, enforced in the database.'])
+group(850, 104, 390, 578, 'Supabase', 'Backend · separate dev and prod projects', dark=True)
+for i, t in enumerate(['Edge Functions', 'Auth', 'API · PostgREST + RPC', 'pg_cron · daily jobs', 'PostgreSQL + Row Level Security']):
+    card(868, 174 + i * 103, 354, 80, t)
 
 # ---------- arrows ----------
-arrow(400, 262, 470, 'purchase', accent=True)
-arrow(790, 300, 850, 'webhook', accent=True)
-arrow(400, 395, 850, 'supabase-js · publishable key · RLS', lx=630, pill=True)
-arrow(850, 500, 790, 'pg_net', dashed=True)
-arrow(470, 530, 400, 'push', dashed=True)
-arrow(400, 648, 850, 'admin RPCs · is_admin()', lx=630, pill=True)
+arrow(400, 165, 470, 'purchase', accent=True)
+arrow(790, 200, 850, 'webhook', accent=True)
+arrow(400, 420, 850, 'supabase-js · publishable key · RLS', lx=630, pill=True)
+arrow(850, 525, 790, 'push', dashed=True)
+arrow(470, 500, 400, 'push', dashed=True)
+arrow(400, 630, 850, 'admin RPCs', lx=630, pill=True)
 
 # ---------- delivery strip ----------
-group(40, 800, 1200, 152, 'Delivery', 'GitHub Actions · EAS · Vercel')
-dl = [
-    ('CI on every push', ['Types, lint, tests, secret scan,', 'migrations on a fresh database']),
-    ('Deploy to prod', ['Started by hand from main,', "waits for the owner's approval"]),
-    ('EAS Build + Update', ['Store builds for iOS + Android,', 'JS-only updates without review']),
-    ('Keep-alive', ['Daily query so the free Supabase', 'project never pauses']),
-]
-for i, (t, ls) in enumerate(dl):
-    card(58 + i * 295, 866, 279, 72, t, ls)
+group(40, 712, 1200, 142, 'Delivery', 'GitHub Actions · EAS · Vercel')
+for i, t in enumerate(['CI on every push', 'Deploy to prod, with approval', 'EAS Build + Update', 'Daily keep-alive']):
+    card(58 + i * 295, 784, 279, 52, t)
 
 add('</svg>')
 open(sys.argv[1] if len(sys.argv) > 1 else 'site/assets/architecture.svg', 'w').write('\n'.join(o) + '\n')

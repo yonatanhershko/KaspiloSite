@@ -353,7 +353,7 @@ def home(lang):
     <span class="eyebrow">{L['arch'][0]}</span>
     <h2 id="arch-title">{L['arch'][1]}</h2>
     <p class="lead" style="margin:0">{L['arch'][2]}</p>
-    <img src="{pre}assets/architecture.svg" alt="{L['arch'][3]}" width="1280" height="980" loading="lazy" decoding="async">
+    <img src="{pre}assets/architecture.svg" alt="{L['arch'][3]}" width="1280" height="884" loading="lazy" decoding="async">
     <div class="facts">
 {facts}
     </div>

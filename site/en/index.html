@@ -175,7 +175,7 @@
     <span class="eyebrow">Architecture</span>
     <h2 id="arch-title">How it all <em>connects</em>.</h2>
     <p class="lead" style="margin:0">The app and the dashboard talk to the same Supabase. Permissions are enforced in the database itself, not in client code.</p>
-    <img src="../assets/architecture.svg" alt="Kaspilo architecture diagram: the Expo app and the Next.js dashboard connect to one Supabase backend (auth, Edge Functions, API, daily jobs and PostgreSQL with RLS). Subscriptions go through RevenueCat, push goes through Expo Push to APNs and Firebase, and builds and deploys run on GitHub Actions and EAS" width="1280" height="980" loading="lazy" decoding="async">
+    <img src="../assets/architecture.svg" alt="Kaspilo architecture diagram: the Expo app and the Next.js dashboard connect to one Supabase backend (auth, Edge Functions, API, daily jobs and PostgreSQL with RLS). Subscriptions go through RevenueCat, push goes through Expo Push to APNs and Firebase, and builds and deploys run on GitHub Actions and EAS" width="1280" height="884" loading="lazy" decoding="async">
     <div class="facts">
       <div><h3>Row-level security</h3><p>An RLS policy on every table: nobody reads data that isn't theirs. Money tables also check for an active subscription.</p></div>
       <div><h3>Scheduled jobs</h3><p>pg_cron runs daily: expired plans close, renewal reminders go out as push, and analytics roll up.</p></div>

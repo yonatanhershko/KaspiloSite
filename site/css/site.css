@@ -44,7 +44,7 @@ img { max-width: 100%; }
 
 /* ---------- loader ---------- */
 #loader { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: grid; place-content: center; justify-items: center; gap: 22px; transition: opacity .6s ease .15s, visibility 0s linear .8s; }
-#loader img { width: min(300px, 60vw); mix-blend-mode: multiply; animation: breathe 1.4s ease-in-out infinite; }
+#loader img { width: min(300px, 60vw); height: auto; animation: breathe 1.4s ease-in-out infinite; }
 #loader i { width: 120px; height: 4px; border-radius: 4px; background: rgba(74,124,111,.2); overflow: hidden; position: relative; }
 #loader i::after { content: ''; position: absolute; inset: 0; width: 40%; border-radius: 4px; background: var(--primary-ink); animation: slide 1s ease-in-out infinite; }
 #loader.done { opacity: 0; visibility: hidden; }
@@ -54,15 +54,15 @@ body.loading .reveal { opacity: 0 !important; transform: translateY(40px) !impor
 body:not(.loading) section:first-of-type .reveal { transition-delay: calc(.9s + var(--d, 0s)); }
 section:first-of-type .reveal:nth-child(2) { --d: .1s; } section:first-of-type .reveal:nth-child(3) { --d: .2s; } section:first-of-type .reveal:nth-child(4) { --d: .3s; }
 
-/* logo on the night theme: a cream sticker, so the dark letters stay readable */
-[data-theme="dark"] #loader img, [data-theme="dark"] .foot-logo { mix-blend-mode: normal; background: #F5F1E8; border-radius: 22px; padding: 8px 16px; }
-[data-theme="dark"] .brand { background: #F5F1E8; border-radius: 14px; padding: 4px 10px; }
+/* logo: dark letters by day, peach + green letters by night (both transparent PNGs) */
+.logo-night { display: none !important; }
+[data-theme="dark"] .logo-day { display: none !important; }
+[data-theme="dark"] .logo-night { display: block !important; }
 
 /* ---------- nav ---------- */
 nav { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 5vw; }
 .brand { display: flex; align-items: center; text-decoration: none; transition: background .4s; }
-.brand-logo { height: 38px; width: auto; display: block; opacity: 0; transition: opacity .3s; }
-.brand-logo.keyed { opacity: 1; }
+.brand-logo { height: 38px; width: auto; display: block; }
 .navlinks { display: flex; align-items: center; gap: 6px; background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 5px; border-radius: 999px; border: 1px solid var(--line-soft); }
 .navlinks a { color: var(--text); text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 999px; transition: background .2s; }
 .navlinks a:hover { background: rgba(74,124,111,.14); }
@@ -113,7 +113,7 @@ p.lead { font-size: 19px; line-height: 1.55; color: var(--muted); margin: 0 0 26
 .sbtn {
   --fx: 50%; --fy: 50%;
   position: relative; overflow: hidden; isolation: isolate;
-  display: inline-flex; align-items: center; gap: 12px; direction: ltr;
+  display: inline-flex; align-items: center; gap: 12px; direction: ltr; white-space: nowrap; flex: none;
   padding: 11px 22px 11px 18px; border-radius: 16px; text-decoration: none;
   font-family: 'Rubik', sans-serif; font-weight: 600; font-size: 19px; line-height: 1.05;
   border: 2px solid #2E3D38; transition: color .35s, transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
@@ -130,6 +130,7 @@ p.lead { font-size: 19px; line-height: 1.55; color: var(--muted); margin: 0 0 26
 .sbtn.google::before { background: #E8A87C; }
 .sbtn.google:hover { color: #4A2A12; }
 [data-theme="dark"] .sbtn { border-color: #EDE8DC; }
+@media (max-width: 400px) { .stores { gap: 10px; } .sbtn { padding: 9px 16px 9px 13px; gap: 9px; font-size: 17px; } .sbtn svg { width: 22px; height: 22px; } }
 
 /* ---------- social buttons ---------- */
 .socials { display: flex; align-items: center; gap: 10px; }
@@ -210,7 +211,6 @@ section.panel { display: block; min-height: auto; padding: 14vh 6vw; pointer-eve
 footer { position: relative; z-index: 3; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; padding: 22px 7vw; padding-inline-start: calc(7vw + 64px); background: var(--tint); border-top: 1px solid var(--line-soft); transition: background .4s; }
 footer p { margin: 0; color: var(--muted); font-size: 14px; flex: 1; }
 footer a { color: var(--text); font-size: 14px; }
-.foot-logo { height: 40px; width: auto; mix-blend-mode: multiply; }
 
 /* ---------- simple text pages (accessibility statement, 404) ---------- */
 .page { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 130px 6vw 80px; line-height: 1.7; }

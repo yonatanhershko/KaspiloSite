@@ -60,22 +60,6 @@ burger?.addEventListener('click', () => setMenu(!nav.classList.contains('open'))
 nav.querySelectorAll('.navlinks a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); burger?.focus(); } });
 
-/* ---------- logo: drop the white background so it sits on any theme ---------- */
-const logo = new Image();
-logo.onload = () => {
-  const c = document.createElement('canvas'); c.width = logo.naturalWidth; c.height = logo.naturalHeight;
-  const g = c.getContext('2d'); g.drawImage(logo, 0, 0);
-  const d = g.getImageData(0, 0, c.width, c.height), a = d.data;
-  for (let i = 0; i < a.length; i += 4) {
-    const dist = Math.hypot(255 - a[i], 255 - a[i + 1], 255 - a[i + 2]);
-    a[i + 3] *= 1 - Math.min(1, Math.max(0, (52 - dist) / 30));
-  }
-  g.putImageData(d, 0, 0);
-  const url = c.toDataURL('image/png');
-  document.querySelectorAll('img[data-logo]').forEach((el) => { el.src = url; el.classList.add('keyed'); });
-};
-logo.src = new URL('../assets/logo-kaspilo.jpg', import.meta.url).href;
-
 /* ---------- text reveals ---------- */
 const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('in', e.isIntersecting)), { threshold: 0.3 });
 document.querySelectorAll('section').forEach((s) => io.observe(s));

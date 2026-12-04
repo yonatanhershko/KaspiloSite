@@ -223,7 +223,7 @@ def nav(L, lang, home=False):
   burger = f'<button class="iconbtn burger" aria-label="{L["menu"]}" aria-expanded="false" aria-controls="navlinks"><i></i><i></i><i></i></button>' if home else ''
   home_href = '#top' if home else ('./' if lang == 'he' else './')
   return f'''<nav aria-label="{'ניווט ראשי' if lang == 'he' else 'Main'}">
-  <a class="brand" href="{home_href}" aria-label="{L['home_label']}"><img class="brand-logo" data-logo src="{pre}assets/logo.png" alt="" width="116" height="38"></a>{menu}
+  <a class="brand" href="{home_href}" aria-label="{L['home_label']}"><img class="brand-logo logo-day" src="{pre}assets/logo-day.webp" alt="" width="134" height="38"><img class="brand-logo logo-night" src="{pre}assets/logo-night.webp" alt="" width="134" height="38"></a>{menu}
   <div class="navend">
     <div class="socials">{socials}</div>
     <a class="iconbtn lang" href="{L['other_href']}{'' if home else 'accessibility.html'}" hreflang="{L['other']}" lang="{L['other']}" data-lang="{L['other']}" aria-label="{L['other_name']}">{L['other_label']}</a>
@@ -295,7 +295,7 @@ def home(lang):
 </head>
 <body class="loading" id="top">
 <a class="skip" href="#main">{L['skip']}</a>
-<div id="loader" aria-hidden="true"><img src="{pre}assets/logo-kaspilo.jpg" alt="" width="300" height="98"><i></i></div>
+<div id="loader" aria-hidden="true"><img class="logo-day" src="{pre}assets/logo-day.webp" alt="" width="300" height="85"><img class="logo-night" src="{pre}assets/logo-night.webp" alt="" width="300" height="85"><i></i></div>
 <div class="backdrop" aria-hidden="true"></div>
 <canvas id="gl" aria-hidden="true"></canvas>
 <div id="tip" aria-hidden="true"></div>

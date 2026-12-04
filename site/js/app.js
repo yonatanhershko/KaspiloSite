@@ -136,9 +136,7 @@ const flagS = new THREE.Shape(); flagS.moveTo(0, 0); flagS.lineTo(-0.75, -0.22);
 const flagGeo = new THREE.ExtrudeGeometry(flagS, { depth: 0.04, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 3 });
 if (!RTL) flagGeo.scale(-1, 1, 1);
 const flag = shade(new THREE.Mesh(flagGeo, clay(K.accent)));
-flag.position.set(0.72 * MX, GOAL_H + 0.42, 0); tower.add(flag);
-const goalLine = new THREE.Mesh(new THREE.CapsuleGeometry(0.012, 1.3, 2, 6), clay(K.primary, { transparent: true, opacity: 0.5 }));
-goalLine.rotation.z = Math.PI / 2; goalLine.position.set(0.15 * MX, GOAL_H, 0); tower.add(goalLine);
+flag.position.set(0.72 * MX, GOAL_H + 0.3, 0); tower.add(flag); // top edge sits just under the pole tip
 const goalTag = textSprite(null, { w: 640, h: 220, scale: 0.85 });
 scene.add(goalTag);
 let lastSaved = 0;
@@ -365,7 +363,8 @@ loop((t0, dt, s) => {
   const v = Math.round((stacked / TOWER) * SAVED / 10) * 10;
   if (v !== lastSaved) { lastSaved = v; drawGoal(v); if (savedEl) savedEl.textContent = fmt(v); }
   goalTag.material.opacity = tIn; goalTag.visible = tIn > 0.01;
-  goalTag.position.set(tower.position.x + 2.75 * MX, GROUND + GOAL_H + 1.0 + Math.sin(t * 1.3) * 0.05, 0.6);
+  // phones: pull the tag in from the screen edge, still clear of the flag
+  goalTag.position.set(tower.position.x + (camera.aspect < 0.8 ? 2.2 : 2.75) * MX, GROUND + GOAL_H + 1.0 + Math.sin(t * 1.3) * 0.05, 0.6);
 
   /* notification bubble */
   const bIn = easeOutBack(seg(p, 3.55, 3.95)) * (1 - easeInOut(seg(p, 4.4, 4.7)));

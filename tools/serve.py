@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Local preview of ../site with caching off, served at the root like kaspilosite.github.io."""
+"""Local preview of ../site with caching off, served under /KaspiloSite/ like the live site."""
 import http.server, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent / 'site'
-PREFIX = ''  # '/repo' for a project site
+PREFIX = '/KaspiloSite'  # same path as on GitHub Pages ('' for a user site)
 
 class H(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *a, **k): super().__init__(*a, directory=str(ROOT), **k)

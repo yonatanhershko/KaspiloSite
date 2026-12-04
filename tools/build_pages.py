@@ -7,9 +7,9 @@ Everything else (css/, js/, assets/) is hand-written and not touched.
 import json
 from pathlib import Path
 
-# GitHub Pages address: user site of the "KaspiloSite" account (repo: KaspiloSite.github.io).
-# GitHub serves it in lowercase. Keep the trailing slash. For a custom domain: 'https://kaspilo.app/'.
-BASE = 'https://kaspilosite.github.io/'
+# GitHub Pages address: project site of the repo yonatanhershko/KaspiloSite.
+# Same as the Pages URL GitHub reports. Keep the trailing slash. For a custom domain: 'https://kaspilo.app/'.
+BASE = 'https://yonatanhershko.github.io/KaspiloSite/'
 BASE_PATH = '/' + BASE.split('/', 3)[3]  # '/' for a user site, '/repo/' for a project site
 UPDATED = '2026-12-03'
 

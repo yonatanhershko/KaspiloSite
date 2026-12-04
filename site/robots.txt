@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kaspilosite.github.io/sitemap.xml
+Sitemap: https://yonatanhershko.github.io/KaspiloSite/sitemap.xml

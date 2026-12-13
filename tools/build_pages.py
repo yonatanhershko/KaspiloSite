@@ -16,6 +16,8 @@ UPDATED = '2026-12-03'
 OUT = Path(__file__).resolve().parent.parent / 'site'
 IG = 'https://www.instagram.com/kaspilo_'
 LI = 'https://www.linkedin.com/in/yonatan-hershko-022718255'
+# Umami: cookieless visit counts (country, device, referrer). Only counts on the live domain.
+UMAMI = '<script defer src="https://cloud.umami.is/script.js" data-website-id="b3d0606e-a835-4f2b-be89-c178841551d6" data-domains="yonatanhershko.github.io"></script>'
 STORE_IOS = 'https://apps.apple.com/'  # TODO: real App Store page
 STORE_ANDROID = 'https://play.google.com/store/apps'  # TODO: real Google Play page
 
@@ -207,7 +209,8 @@ def head(L, lang, page, title, desc, redirect):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="{pre}css/site.css">'''
+<link rel="stylesheet" href="{pre}css/site.css">
+{UMAMI}'''
 
 
 def nav(L, lang, home=False):
@@ -443,6 +446,7 @@ def not_found():
 <link rel="icon" href="{BASE_PATH}assets/logo.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&amp;display=swap">
 <link rel="stylesheet" href="{BASE_PATH}css/site.css">
+{UMAMI}
 </head>
 <body>
 <div class="backdrop" aria-hidden="true"></div>

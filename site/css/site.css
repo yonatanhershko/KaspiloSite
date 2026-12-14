@@ -1,4 +1,9 @@
 /* Kaspilo site: one stylesheet, day + night themes, RTL (he) and LTR (en). */
+
+/* no blinking text cursor when clicking plain text (the site has no text fields) */
+html { caret-color: transparent; }
+input, textarea, [contenteditable] { caret-color: auto; }
+
 :root {
   --bg: #F5F1E8; --surface: #FFFFFF; --surface-2: #F5F1E8; --tint: #EAF1EC;
   --text: #2E3D38; --muted: #485751; --primary: #4A7C6F; --primary-ink: #4A7C6F; --secondary: #A8C5B4;
@@ -88,7 +93,6 @@ section.center { justify-content: center; text-align: center; }
 section.top { align-items: flex-start; padding-top: 16vh; }
 .card { max-width: 480px; pointer-events: auto; }
 .center .card { max-width: 640px; }
-.eyebrow { display: inline-block; font-size: 13px; font-weight: 500; letter-spacing: .04em; color: var(--primary-ink); background: rgba(74,124,111,.12); padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; }
 h1 { font-size: clamp(44px, 6.4vw, 92px); line-height: .98; letter-spacing: -.035em; margin: 0 0 22px; font-weight: 800; }
 h2 { font-size: clamp(32px, 4vw, 56px); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 16px; font-weight: 700; }
 h1 em, h2 em { font-style: normal; color: var(--primary-ink); }
@@ -279,7 +283,7 @@ footer a { color: var(--text); font-size: 14px; }
 /* high contrast */
 .kp-contrast { --muted: var(--text); --line: var(--text); --line-soft: var(--text); --glass: var(--surface); --glass-strong: var(--surface); --primary-ink: var(--text); }
 .kp-contrast .backdrop { background: var(--bg); }
-.kp-contrast .eyebrow, .kp-contrast .hint, .kp-contrast .chips li, .kp-contrast .navlinks { border: 2px solid var(--text); background: var(--surface); }
+.kp-contrast .kp-contrast .hint, .kp-contrast .chips li, .kp-contrast .navlinks { border: 2px solid var(--text); background: var(--surface); }
 .kp-contrast .card { background: var(--surface); border: 2px solid var(--text); border-radius: 22px; padding: 22px; }
 .kp-contrast section.panel .card, .kp-contrast .center .card { border-radius: 22px; }
 /* stop animations */

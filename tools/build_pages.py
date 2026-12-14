@@ -250,7 +250,6 @@ def story(L, sid, parts, extra='', cls=''):
   return f'''
 <section{f' id="{sid}"' if sid else ''}{f' class="{cls}"' if cls else ''}>
   <div class="card">
-    <span class="eyebrow reveal">{eyebrow}</span>
     <h2 class="reveal">{title}</h2>{lead}{extra}
   </div>
 </section>'''
@@ -310,7 +309,6 @@ def home(lang):
 <main id="main" tabindex="-1">
 <section>
   <div class="card">
-    <span class="eyebrow reveal">{L['hero'][0]}</span>
     <h1 class="reveal">{L['hero'][1]}</h1>
     <p class="lead reveal">{L['hero'][2]}</p>
     {stores(L)}
@@ -327,7 +325,6 @@ def home(lang):
 <section class="panel" id="faq" aria-labelledby="faq-title">
   <div class="faq reveal">
     <div class="faq-main">
-      <span class="eyebrow">{L['faq_eyebrow']}</span>
       <h2 id="faq-title">{L['faq_title']}</h2>
 {faq}
     </div>
@@ -353,7 +350,6 @@ def home(lang):
 
 <section class="panel" aria-labelledby="arch-title">
   <div class="arch reveal">
-    <span class="eyebrow">{L['arch'][0]}</span>
     <h2 id="arch-title">{L['arch'][1]}</h2>
     <p class="lead" style="margin:0">{L['arch'][2]}</p>
     <img src="{pre}assets/architecture.svg" alt="{L['arch'][3]}" width="1280" height="884" loading="lazy" decoding="async">

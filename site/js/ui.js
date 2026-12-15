@@ -1,12 +1,18 @@
 // Page UI that works without the 3D scene: theme, language, menu, store links, reveals, loader.
 
 /* ---------- store links ---------- */
-// TODO: replace with the real store pages once the app is listed
-export const STORE = { ios: 'https://apps.apple.com/', android: 'https://play.google.com/store/apps' };
+// App Store / Google Play pages. The nav "Download" button goes straight to a store:
+// Apple devices (iPhone, iPad, Mac) -> App Store, everything else (Android, Windows, Linux) -> Google Play.
+export const STORE = { ios: 'https://apps.apple.com/app/id6837977498', android: 'https://play.google.com/store/apps/details?id=com.kaspilo.app' };
 const ua = navigator.userAgent;
-const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const isAndroid = /Android/.test(ua);
-document.querySelectorAll('[data-store]').forEach((a) => { if (isIOS) a.href = STORE.ios; else if (isAndroid) a.href = STORE.android; });
+const isApple = !isAndroid && (/iPhone|iPad|iPod|Macintosh|Mac OS X/.test(ua) || navigator.platform === 'MacIntel');
+document.querySelectorAll('[data-store]').forEach((a) => {
+  a.href = isApple ? STORE.ios : STORE.android;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  if (a.dataset.newTab) a.setAttribute('aria-label', `${a.getAttribute('aria-label')} ${a.dataset.newTab}`);
+});
 document.querySelectorAll('.sbtn.apple').forEach((a) => { a.href = STORE.ios; });
 document.querySelectorAll('.sbtn.google').forEach((a) => { a.href = STORE.android; });
 

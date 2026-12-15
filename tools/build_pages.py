@@ -20,8 +20,9 @@ IG = 'https://www.instagram.com/kaspilo_'
 LI = 'https://www.linkedin.com/in/yonatan-hershko-022718255'
 # Umami: cookieless visit counts (country, device, referrer). Only counts on the live domain.
 UMAMI = '<script defer src="https://cloud.umami.is/script.js" data-website-id="b3d0606e-a835-4f2b-be89-c178841551d6" data-domains="yonatanhershko.github.io"></script>'
-STORE_IOS = 'https://apps.apple.com/'  # TODO: real App Store page
-STORE_ANDROID = 'https://play.google.com/store/apps'  # TODO: real Google Play page
+STORE_IOS = 'https://apps.apple.com/app/id6837977498'
+IOS_ID = '6837977498'
+STORE_ANDROID = 'https://play.google.com/store/apps/details?id=com.kaspilo.app'
 
 APPLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>'
 PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg>'
@@ -212,7 +213,7 @@ def head(L, lang, page, title, desc, redirect):
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="{L['locale']}">
 <meta name="twitter:card" content="summary_large_image">
-<!-- TODO: once the app is live, add: <meta name="apple-itunes-app" content="app-id=YOUR_APP_ID"> -->
+<meta name="apple-itunes-app" content="app-id={IOS_ID}">
 <link rel="icon" href="{pre}assets/logo.png" type="image/png">
 <link rel="apple-touch-icon" href="{pre}assets/apple-touch-icon.png">
 <link rel="manifest" href="{pre}manifest.webmanifest">
@@ -242,7 +243,7 @@ def nav(L, lang, home=False):
     <div class="socials">{socials}</div>
     <a class="iconbtn lang" href="{L['other_href']}{'' if home else 'accessibility.html'}" hreflang="{L['other']}" lang="{L['other']}" data-lang="{L['other']}" aria-label="{L['other_name']}">{L['other_label']}</a>
     <button class="iconbtn theme" type="button" aria-pressed="false" data-label-dark="{L['theme_dark']}" data-label-light="{L['theme_light']}" aria-label="{L['theme_dark']}">{SUN}{MOON}</button>
-    {f'<a class="dl" data-store href="#download" aria-label="{L["download_label"]}">{L["download"]}</a>' if home else ''}
+    {f'<a class="dl" data-store data-new-tab="{L["new_tab"]}" href="#download" aria-label="{L["download_label"]}">{L["download"]}</a>' if home else ''}
     {burger}
   </div>
 </nav>'''
@@ -295,7 +296,7 @@ def jsonld(L, lang):
       {'@type': 'Organization', '@id': BASE + '#org', 'name': 'Kaspilo', 'alternateName': 'כספילו', 'url': BASE,
        'logo': {'@type': 'ImageObject', 'url': BASE + 'assets/logo.png'}, 'email': 'mykaspilo@gmail.com',
        'foundingLocation': {'@type': 'Country', 'name': 'Israel'}, 'areaServed': 'IL',
-       'sameAs': [IG], 'founder': {'@id': BASE + '#founder'}},
+       'sameAs': [IG, STORE_IOS, STORE_ANDROID], 'founder': {'@id': BASE + '#founder'}},
       founder,
       {'@type': 'WebSite', '@id': BASE + '#site', 'name': 'Kaspilo', 'alternateName': 'כספילו', 'url': BASE,
        'inLanguage': ['he', 'en'], 'publisher': {'@id': BASE + '#org'}},
@@ -307,7 +308,8 @@ def jsonld(L, lang):
        'operatingSystem': 'iOS, Android', 'applicationCategory': 'FinanceApplication',
        'applicationSubCategory': 'Budgeting and expense tracking', 'description': L['desc'],
        'featureList': FEATURES[lang], 'inLanguage': ['he', 'en', 'es'], 'availableLanguage': ['he', 'en', 'es'],
-       'countriesSupported': 'IL', 'url': page, 'image': BASE + 'assets/og-image.jpg', 'dateModified': UPDATED,
+       'countriesSupported': 'IL', 'url': page, 'downloadUrl': [STORE_IOS, STORE_ANDROID], 'installUrl': STORE_IOS,
+       'sameAs': [STORE_IOS, STORE_ANDROID], 'image': BASE + 'assets/og-image.jpg', 'dateModified': UPDATED,
        'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'ILS', 'category': 'free trial',
                   'description': '14-day free trial, then a monthly or yearly subscription' if lang == 'en'
                                  else '14 ימי ניסיון בחינם, ואחר כך מנוי חודשי או שנתי'},
@@ -544,6 +546,8 @@ def llms(full=False):
          '## Key facts',
          f'- Made by: Yonatan Hershko, software developer, Israel ({LI})',
          '- Platforms: iPhone (iOS) and Android',
+         f'- App Store: {STORE_IOS}',
+         f'- Google Play: {STORE_ANDROID}',
          '- Languages: Hebrew, English, Spanish',
          '- Price: 14-day free trial, then a monthly or yearly subscription',
          '- Does not connect to bank accounts. Not a bank, and gives no financial advice.',

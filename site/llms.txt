@@ -7,6 +7,8 @@
 ## Key facts
 - Made by: Yonatan Hershko, software developer, Israel (https://www.linkedin.com/in/yonatan-hershko-022718255)
 - Platforms: iPhone (iOS) and Android
+- App Store: https://apps.apple.com/app/id6837977498
+- Google Play: https://play.google.com/store/apps/details?id=com.kaspilo.app
 - Languages: Hebrew, English, Spanish
 - Price: 14-day free trial, then a monthly or yearly subscription
 - Does not connect to bank accounts. Not a bank, and gives no financial advice.

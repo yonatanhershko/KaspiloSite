@@ -5,13 +5,15 @@ Edit texts here, then run:  python3 tools/build_pages.py
 Everything else (css/, js/, assets/) is hand-written and not touched.
 """
 import json
+import re
+from datetime import date
 from pathlib import Path
 
 # GitHub Pages address: project site of the repo yonatanhershko/KaspiloSite.
 # Same as the Pages URL GitHub reports. Keep the trailing slash. For a custom domain: 'https://kaspilo.app/'.
 BASE = 'https://yonatanhershko.github.io/KaspiloSite/'
 BASE_PATH = '/' + BASE.split('/', 3)[3]  # '/' for a user site, '/repo/' for a project site
-UPDATED = '2026-12-03'
+UPDATED = date.today().isoformat()  # build date: sitemap lastmod and schema dateModified
 
 OUT = Path(__file__).resolve().parent.parent / 'site'
 IG = 'https://www.instagram.com/kaspilo_'
@@ -54,8 +56,12 @@ C = {
       ('זה עובד גם בלי אינטרנט?', 'כן. רושמים כרגיל, הפעולות נשמרות בתור במכשיר ומסתנכרנות לבד כשהחיבור חוזר.'),
       ('באילו שפות ומכשירים?', 'עברית, אנגלית וספרדית, במצב בהיר או כהה. יש גרסה לאייפון ולאנדרואיד.'),
       ('כמה זה עולה?', 'מתחילים ב-14 ימי ניסיון בחינם, ואחר כך בוחרים מנוי חודשי או שנתי.'),
+      ('מה ההבדל בין כספילו לגיליון תקציב באקסל?', 'בגיליון צריך לזכור לפתוח את הקובץ, להקליד ולסכם לבד. בכספילו רושמים הוצאה מהטלפון בשנייה, כל הוצאה משויכת לקטגוריה, הסטטיסטיקה החודשית מתעדכנת לבד, ובארנק משותף כולם רואים את אותם מספרים בזמן אמת. זה עובד גם בלי אינטרנט.'),
+      ('כספילו מתאימה גם לעסק קטן או לפרילנסר?', 'אפשר לפתוח ארנק עסקי נפרד מהארנק האישי, ככה הוצאות העסק לא מתערבבות עם הבית. כספילו היא כלי מעקב, לא תוכנת הנהלת חשבונות: היא לא מפיקה חשבוניות ולא מחליפה רואה חשבון.'),
+      ('איך מתחילים?', 'מורידים את כספילו מ-App Store או מ-Google Play, פותחים ארנק ראשון ורושמים הוצאה ראשונה. כל התהליך לוקח פחות מדקה, ו-14 הימים הראשונים בחינם.'),
+      ('מי עומד מאחורי כספילו?', 'כספילו פותחה בישראל על ידי יונתן הרשקו, מפתח תוכנה שבנה את האפליקציה, את השרת ואת האתר. אפשר לפנות אלינו בכתובת <a href="mailto:mykaspilo@gmail.com">mykaspilo@gmail.com</a>.'),
     ],
-    side_what=('מה זה כספילו?', 'אפליקציה לניהול הוצאות ותקציב: רושמים הוצאה בשנייה, רואים לאן הכסף הולך, וחוסכים ליעדים.'),
+    side_what=('מה זה כספילו?', 'כספילו היא אפליקציה לניהול הוצאות ותקציב אישי ומשפחתי, לאייפון ולאנדרואיד: רושמים הוצאה בשנייה, רואים לאן הכסף הולך בסטטיסטיקה חודשית, וחוסכים ליעדים. בלי לחבר חשבון בנק.'),
     side_who=('למי זה מתאים?', [
       'למי שרוצה לעקוב בקלות אחר ההכנסות וההוצאות ולקבל תמונה ברורה של מצב הכסף.',
       'למי שרוצה להציב יעדי חיסכון ומטרות אישיות ולעקוב אחר ההתקדמות בדרך אליהם.',
@@ -120,8 +126,12 @@ C = {
       ('Does it work without internet?', 'Yes. Log as usual. Actions are queued on your device and sync on their own when the connection is back.'),
       ('Which languages and devices?', 'Hebrew, English and Spanish, in light or dark mode. Available for iPhone and Android.'),
       ('How much does it cost?', 'Start with a free 14-day trial, then choose a monthly or yearly plan.'),
+      ('How is Kaspilo different from a budget spreadsheet?', 'A spreadsheet needs you to open the file, type and add things up yourself. In Kaspilo you log an expense from your phone in a second, every expense gets a category, monthly insights update on their own, and in a shared wallet everyone sees the same numbers in real time. It works offline too.'),
+      ('Does Kaspilo work for a small business or a freelancer?', "You can open a business wallet that's separate from your personal one, so business costs don't mix with home. Kaspilo is a tracking tool, not accounting software: it doesn't issue invoices or replace an accountant."),
+      ('How do I get started?', 'Download Kaspilo from the App Store or Google Play, open your first wallet and log your first expense. It takes under a minute, and the first 14 days are free.'),
+      ('Who is behind Kaspilo?', 'Kaspilo was built in Israel by Yonatan Hershko, a software developer who made the app, the backend and this site. You can reach us at <a href="mailto:mykaspilo@gmail.com">mykaspilo@gmail.com</a>.'),
     ],
-    side_what=('What is Kaspilo?', 'An expense and budget app: log an expense in a second, see where your money goes, and save toward your goals.'),
+    side_what=('What is Kaspilo?', 'Kaspilo is a personal and family expense and budget app for iPhone and Android: log an expense in a second, see where your money goes with monthly insights, and save toward your goals. No bank account needed.'),
     side_who=('Who is it for?', [
       'Anyone who wants to track income and expenses easily and get a clear picture of their money.',
       'Anyone who wants to set savings goals and personal targets and follow their progress.',
@@ -189,6 +199,7 @@ def head(L, lang, page, title, desc, redirect):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 {alt}
 <meta name="theme-color" content="#F5F1E8">
 <meta property="og:type" content="website">
@@ -259,19 +270,50 @@ def hint(t):
   return f'\n    <span class="hint reveal"><i aria-hidden="true"></i>{t}</span>'
 
 
+def strip(html):
+  return re.sub(r'<[^>]+>', '', html).replace('&amp;', '&')
+
+
+FEATURES = dict(
+  he=['רישום הוצאות והכנסות בשנייה', 'עד ארבעה ארנקים: אישי, זוגי, משפחתי, עסקי או לטיול', 'ארנק משותף עם בן או בת הזוג',
+      'סטטיסטיקה חודשית לפי קטגוריות', 'יעדי חיסכון ללא הגבלה', 'זיהוי רכישות ב-Apple Pay דרך אפליקציית קיצורים',
+      'עובד אופליין ומסתנכרן לבד', 'עברית, אנגלית וספרדית', 'מצב בהיר וכהה', 'בלי לחבר חשבון בנק'],
+  en=['Log expenses and income in a second', 'Up to four wallets: personal, couple, family, business or trip', 'Shared wallet with your partner',
+      'Monthly insights by category', 'Unlimited savings goals', 'Apple Pay purchase detection via the Shortcuts app',
+      'Works offline and syncs on its own', 'Hebrew, English and Spanish', 'Light and dark mode', 'No bank account connection'])
+
+
 def jsonld(L, lang):
+  page = url(lang)
+  founder = {'@type': 'Person', '@id': BASE + '#founder', 'name': 'Yonatan Hershko', 'alternateName': 'יונתן הרשקו',
+             'jobTitle': 'Founder and software developer', 'nationality': {'@type': 'Country', 'name': 'Israel'},
+             'knowsAbout': ['Mobile app development', 'React Native', 'Expo', 'Supabase', 'Personal finance apps'],
+             'sameAs': [LI], 'worksFor': {'@id': BASE + '#org'}}
   data = {
     '@context': 'https://schema.org',
     '@graph': [
       {'@type': 'Organization', '@id': BASE + '#org', 'name': 'Kaspilo', 'alternateName': 'כספילו', 'url': BASE,
-       'logo': BASE + 'assets/logo.png', 'sameAs': [IG],
-       'founder': {'@type': 'Person', 'name': 'Yonatan Hershko', 'sameAs': [LI]}},
-      {'@type': 'WebSite', '@id': BASE + '#site', 'name': 'Kaspilo', 'url': BASE, 'inLanguage': ['he', 'en'], 'publisher': {'@id': BASE + '#org'}},
-      {'@type': 'MobileApplication', 'name': 'Kaspilo', 'alternateName': 'כספילו', 'operatingSystem': 'iOS, Android',
-       'applicationCategory': 'FinanceApplication', 'description': L['desc'], 'inLanguage': ['he', 'en', 'es'],
-       'url': url(lang), 'image': BASE + 'assets/og-image.jpg', 'publisher': {'@id': BASE + '#org'}},
-      {'@type': 'FAQPage', 'inLanguage': lang, 'mainEntity': [
-        {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in L['faq']]},
+       'logo': {'@type': 'ImageObject', 'url': BASE + 'assets/logo.png'}, 'email': 'mykaspilo@gmail.com',
+       'foundingLocation': {'@type': 'Country', 'name': 'Israel'}, 'areaServed': 'IL',
+       'sameAs': [IG], 'founder': {'@id': BASE + '#founder'}},
+      founder,
+      {'@type': 'WebSite', '@id': BASE + '#site', 'name': 'Kaspilo', 'alternateName': 'כספילו', 'url': BASE,
+       'inLanguage': ['he', 'en'], 'publisher': {'@id': BASE + '#org'}},
+      {'@type': 'WebPage', '@id': page + '#page', 'url': page, 'name': L['title'], 'description': L['desc'],
+       'inLanguage': lang, 'isPartOf': {'@id': BASE + '#site'}, 'about': {'@id': BASE + '#app'},
+       'primaryImageOfPage': BASE + 'assets/og-image.jpg', 'dateModified': UPDATED,
+       'speakable': {'@type': 'SpeakableSpecification', 'cssSelector': ['h1', '.faq-side .bubble > p']}},
+      {'@type': 'MobileApplication', '@id': BASE + '#app', 'name': 'Kaspilo', 'alternateName': 'כספילו',
+       'operatingSystem': 'iOS, Android', 'applicationCategory': 'FinanceApplication',
+       'applicationSubCategory': 'Budgeting and expense tracking', 'description': L['desc'],
+       'featureList': FEATURES[lang], 'inLanguage': ['he', 'en', 'es'], 'availableLanguage': ['he', 'en', 'es'],
+       'countriesSupported': 'IL', 'url': page, 'image': BASE + 'assets/og-image.jpg', 'dateModified': UPDATED,
+       'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'ILS', 'category': 'free trial',
+                  'description': '14-day free trial, then a monthly or yearly subscription' if lang == 'en'
+                                 else '14 ימי ניסיון בחינם, ואחר כך מנוי חודשי או שנתי'},
+       'author': {'@id': BASE + '#founder'}, 'publisher': {'@id': BASE + '#org'}},
+      {'@type': 'FAQPage', '@id': page + '#faq', 'inLanguage': lang, 'isPartOf': {'@id': page + '#page'}, 'mainEntity': [
+        {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': strip(a)}} for q, a in L['faq']]},
     ],
   }
   return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + '</script>'
@@ -483,6 +525,48 @@ def manifest():
   }, ensure_ascii=False, indent=2) + '\n'
 
 
+AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot',
+           'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot', 'CCBot', 'meta-externalagent', 'DuckAssistBot']
+
+
+def robots():
+  ai = ''.join(f'User-agent: {b}\n' for b in AI_BOTS)
+  return (f'# Search engines and AI assistants are welcome to read and cite this site.\n'
+          f'User-agent: *\nAllow: /\n\n{ai}Allow: /\n\n'
+          f'Sitemap: {BASE}sitemap.xml\n# AI summary: {BASE}llms.txt\n')
+
+
+def llms(full=False):
+  he, en = C['he'], C['en']
+  out = [f'# Kaspilo (כספילו)', '',
+         f'> {strip(en["side_what"][1])}', '',
+         f'{strip(he["side_what"][1])}', '',
+         '## Key facts',
+         f'- Made by: Yonatan Hershko, software developer, Israel ({LI})',
+         '- Platforms: iPhone (iOS) and Android',
+         '- Languages: Hebrew, English, Spanish',
+         '- Price: 14-day free trial, then a monthly or yearly subscription',
+         '- Does not connect to bank accounts. Not a bank, and gives no financial advice.',
+         '- Contact: mykaspilo@gmail.com',
+         f'- Instagram: {IG}',
+         f'- Last updated: {UPDATED}', '',
+         '## Features', *[f'- {x}' for x in FEATURES['en']], '',
+         '## Pages',
+         f'- [Home, Hebrew]({url("he")}): main page in Hebrew',
+         f'- [Home, English]({url("en")}): main page in English',
+         f'- [Accessibility statement]({url("en", "accessibility.html")}): Israeli Standard 5568 / WCAG 2.0 AA',
+         f'- [Full text for AI]({BASE}llms-full.txt): every FAQ answer in English and Hebrew', '']
+  if full:
+    for lang, title in (('en', 'FAQ (English)'), ('he', 'שאלות נפוצות (עברית)')):
+      out += [f'## {title}', '']
+      for q, a in C[lang]['faq']:
+        out += [f'### {q}', strip(a), '']
+      out += [f'### {strip(C[lang]["side_who"][0])}', *[f'- {strip(x)}' for x in C[lang]['side_who'][1]], '']
+    out += ['## How it is built', strip(en['dev'][2]), strip(en['arch'][2]),
+            *[f'- {t}: {strip(d)}' for t, d in en['facts']], '']
+  return '\n'.join(out)
+
+
 files = {
   'index.html': home('he'),
   'en/index.html': home('en'),
@@ -490,7 +574,9 @@ files = {
   'en/accessibility.html': a11y_page('en'),
   '404.html': not_found(),
   'sitemap.xml': sitemap(),
-  'robots.txt': f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n',
+  'robots.txt': robots(),
+  'llms.txt': llms(),
+  'llms-full.txt': llms(full=True),
   'manifest.webmanifest': manifest(),
 }
 for name, text in files.items():

@@ -1,0 +1,134 @@
+# Kaspilo (כספילו)
+
+> Kaspilo is a personal and family expense and budget app for iPhone and Android: log an expense in a second, see where your money goes with monthly insights, and save toward your goals. No bank account needed.
+
+כספילו היא אפליקציה לניהול הוצאות ותקציב אישי ומשפחתי, לאייפון ולאנדרואיד: רושמים הוצאה בשנייה, רואים לאן הכסף הולך בסטטיסטיקה חודשית, וחוסכים ליעדים. בלי לחבר חשבון בנק.
+
+## Key facts
+- Made by: Yonatan Hershko, software developer, Israel (https://www.linkedin.com/in/yonatan-hershko-022718255)
+- Platforms: iPhone (iOS) and Android
+- Languages: Hebrew, English, Spanish
+- Price: 14-day free trial, then a monthly or yearly subscription
+- Does not connect to bank accounts. Not a bank, and gives no financial advice.
+- Contact: mykaspilo@gmail.com
+- Instagram: https://www.instagram.com/kaspilo_
+- Last updated: 2026-12-15
+
+## Features
+- Log expenses and income in a second
+- Up to four wallets: personal, couple, family, business or trip
+- Shared wallet with your partner
+- Monthly insights by category
+- Unlimited savings goals
+- Apple Pay purchase detection via the Shortcuts app
+- Works offline and syncs on its own
+- Hebrew, English and Spanish
+- Light and dark mode
+- No bank account connection
+
+## Pages
+- [Home, Hebrew](https://yonatanhershko.github.io/KaspiloSite/): main page in Hebrew
+- [Home, English](https://yonatanhershko.github.io/KaspiloSite/en/): main page in English
+- [Accessibility statement](https://yonatanhershko.github.io/KaspiloSite/en/accessibility.html): Israeli Standard 5568 / WCAG 2.0 AA
+- [Full text for AI](https://yonatanhershko.github.io/KaspiloSite/llms-full.txt): every FAQ answer in English and Hebrew
+
+## FAQ (English)
+
+### Can I share a budget with my partner?
+Yes. Open a shared wallet and invite up to three people, so everyone can follow and log expenses together. You can also run up to four wallets, for example personal, couple, business or a trip.
+
+### Can I set savings goals?
+Yes! Create as many savings goals as you like, follow each one's progress, and see how much you've saved and how much is left. It turns your goals into a real plan you can reach at your own pace.
+
+### Does Kaspilo connect to my bank account?
+No. Kaspilo does not connect to your bank account. Its purpose is to help you become more aware of your finances through simple tracking of income, expenses and savings goals. That way you can see where the money goes, spot habits and keep your budget organized.
+
+### Does Kaspilo give financial advice?
+No. Kaspilo is a tool for personal tracking and planning. It does not give financial, investment or tax advice. The decisions stay with you.
+
+### How does automatic purchase detection work?
+On iPhone you set up a one-time automation in the Shortcuts app, and from then on Apple Pay purchases are captured automatically. Captured purchases are recorded in your main currency. You can add foreign-currency expenses manually.
+
+### Is my data private?
+Your data is stored on a server with permissions enforced at the database level: only members of a wallet can see it.
+
+### Does it work without internet?
+Yes. Log as usual. Actions are queued on your device and sync on their own when the connection is back.
+
+### Which languages and devices?
+Hebrew, English and Spanish, in light or dark mode. Available for iPhone and Android.
+
+### How much does it cost?
+Start with a free 14-day trial, then choose a monthly or yearly plan.
+
+### How is Kaspilo different from a budget spreadsheet?
+A spreadsheet needs you to open the file, type and add things up yourself. In Kaspilo you log an expense from your phone in a second, every expense gets a category, monthly insights update on their own, and in a shared wallet everyone sees the same numbers in real time. It works offline too.
+
+### Does Kaspilo work for a small business or a freelancer?
+You can open a business wallet that's separate from your personal one, so business costs don't mix with home. Kaspilo is a tracking tool, not accounting software: it doesn't issue invoices or replace an accountant.
+
+### How do I get started?
+Download Kaspilo from the App Store or Google Play, open your first wallet and log your first expense. It takes under a minute, and the first 14 days are free.
+
+### Who is behind Kaspilo?
+Kaspilo was built in Israel by Yonatan Hershko, a software developer who made the app, the backend and this site. You can reach us at mykaspilo@gmail.com.
+
+### Who is it for?
+- Anyone who wants to track income and expenses easily and get a clear picture of their money.
+- Anyone who wants to set savings goals and personal targets and follow their progress.
+- Anyone who wants to keep separate wallets in order, like personal, couple or business.
+- Anyone looking for a simple, pleasant way to manage their finances.
+
+## שאלות נפוצות (עברית)
+
+### אפשר לנהל תקציב משותף עם בן או בת הזוג?
+כן. פותחים ארנק משותף ומצרפים אליו עד שלושה אנשים, כך שכולם יכולים לעקוב ולתעד יחד את ההוצאות. בנוסף, אפשר לנהל עד ארבעה ארנקים, למשל ארנק אישי, זוגי, עסקי או לטיול.
+
+### אפשר להגדיר יעדי חיסכון?
+כן! אפשר ליצור יעדי חיסכון ללא הגבלה, לעקוב אחר ההתקדמות של כל אחד מהם ולראות כמה כבר חסכתם וכמה עוד נותר עד להשגת היעד. כך תוכלו להפוך את המטרות שלכם לתוכנית מעשית ולהתקדם אליהן בקצב שלכם.
+
+### האם כספילו מתחברת לחשבון הבנק שלי?
+לא. כספילו לא מתחברת לחשבון הבנק. המטרה שלה היא לעזור לכם להיות מודעים יותר להתנהלות הכספית שלכם, באמצעות מעקב פשוט אחר ההכנסות, ההוצאות ויעדי החיסכון. כך תוכלו להבין לאן הכסף הולך, לזהות הרגלים ולנהל את התקציב בצורה מסודרת ונוחה.
+
+### האם כספילו נותנת ייעוץ פיננסי?
+לא. כספילו היא כלי למעקב ולתכנון אישי. היא לא נותנת ייעוץ פיננסי, ייעוץ השקעות או ייעוץ מס. ההחלטות נשארות אצלכם.
+
+### איך עובד הזיהוי האוטומטי של רכישות?
+באייפון מגדירים פעם אחת אוטומציה באפליקציית קיצורים (Shortcuts), ומאותו רגע רכישות ב-Apple Pay נקלטות לבד. רכישות שנקלטות נרשמות במטבע הראשי. הוצאות במטבע זר אפשר להוסיף ידנית.
+
+### האם הנתונים שלי פרטיים?
+הנתונים נשמרים בשרת עם הרשאות שנאכפות ברמת מסד הנתונים: רק מי שחבר בארנק יכול לראות אותו.
+
+### זה עובד גם בלי אינטרנט?
+כן. רושמים כרגיל, הפעולות נשמרות בתור במכשיר ומסתנכרנות לבד כשהחיבור חוזר.
+
+### באילו שפות ומכשירים?
+עברית, אנגלית וספרדית, במצב בהיר או כהה. יש גרסה לאייפון ולאנדרואיד.
+
+### כמה זה עולה?
+מתחילים ב-14 ימי ניסיון בחינם, ואחר כך בוחרים מנוי חודשי או שנתי.
+
+### מה ההבדל בין כספילו לגיליון תקציב באקסל?
+בגיליון צריך לזכור לפתוח את הקובץ, להקליד ולסכם לבד. בכספילו רושמים הוצאה מהטלפון בשנייה, כל הוצאה משויכת לקטגוריה, הסטטיסטיקה החודשית מתעדכנת לבד, ובארנק משותף כולם רואים את אותם מספרים בזמן אמת. זה עובד גם בלי אינטרנט.
+
+### כספילו מתאימה גם לעסק קטן או לפרילנסר?
+אפשר לפתוח ארנק עסקי נפרד מהארנק האישי, ככה הוצאות העסק לא מתערבבות עם הבית. כספילו היא כלי מעקב, לא תוכנת הנהלת חשבונות: היא לא מפיקה חשבוניות ולא מחליפה רואה חשבון.
+
+### איך מתחילים?
+מורידים את כספילו מ-App Store או מ-Google Play, פותחים ארנק ראשון ורושמים הוצאה ראשונה. כל התהליך לוקח פחות מדקה, ו-14 הימים הראשונים בחינם.
+
+### מי עומד מאחורי כספילו?
+כספילו פותחה בישראל על ידי יונתן הרשקו, מפתח תוכנה שבנה את האפליקציה, את השרת ואת האתר. אפשר לפנות אלינו בכתובת mykaspilo@gmail.com.
+
+### למי זה מתאים?
+- למי שרוצה לעקוב בקלות אחר ההכנסות וההוצאות ולקבל תמונה ברורה של מצב הכסף.
+- למי שרוצה להציב יעדי חיסכון ומטרות אישיות ולעקוב אחר ההתקדמות בדרך אליהם.
+- למי שרוצה לעשות סדר בין ארנקים שונים, כמו ארנק אישי, זוגי או עסקי.
+- למי שמחפש דרך פשוטה ונעימה לנהל את ההתנהלות הכלכלית שלו.
+
+## How it is built
+One monorepo: an Expo app, a Next.js dashboard and Supabase on the backend. Every change is tested and built in GitHub Actions. Amounts are stored as whole numbers in agorot, so no shekel ever gets rounded.
+The app and the dashboard talk to the same Supabase. Permissions are enforced in the database itself, not in client code.
+- Row-level security: An RLS policy on every table: nobody reads data that isn't theirs. Money tables also check for an active subscription.
+- Scheduled jobs: pg_cron runs daily: expired plans close, renewal reminders go out as push, and analytics roll up.
+- CI/CD: GitHub Actions checks every change, and EAS builds the app for the App Store and Google Play.

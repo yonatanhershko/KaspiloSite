@@ -1,0 +1,33 @@
+# Kaspilo (כספילו)
+
+> Kaspilo is a personal and family expense and budget app for iPhone and Android: log an expense in a second, see where your money goes with monthly insights, and save toward your goals. No bank account needed.
+
+כספילו היא אפליקציה לניהול הוצאות ותקציב אישי ומשפחתי, לאייפון ולאנדרואיד: רושמים הוצאה בשנייה, רואים לאן הכסף הולך בסטטיסטיקה חודשית, וחוסכים ליעדים. בלי לחבר חשבון בנק.
+
+## Key facts
+- Made by: Yonatan Hershko, software developer, Israel (https://www.linkedin.com/in/yonatan-hershko-022718255)
+- Platforms: iPhone (iOS) and Android
+- Languages: Hebrew, English, Spanish
+- Price: 14-day free trial, then a monthly or yearly subscription
+- Does not connect to bank accounts. Not a bank, and gives no financial advice.
+- Contact: mykaspilo@gmail.com
+- Instagram: https://www.instagram.com/kaspilo_
+- Last updated: 2026-12-15
+
+## Features
+- Log expenses and income in a second
+- Up to four wallets: personal, couple, family, business or trip
+- Shared wallet with your partner
+- Monthly insights by category
+- Unlimited savings goals
+- Apple Pay purchase detection via the Shortcuts app
+- Works offline and syncs on its own
+- Hebrew, English and Spanish
+- Light and dark mode
+- No bank account connection
+
+## Pages
+- [Home, Hebrew](https://yonatanhershko.github.io/KaspiloSite/): main page in Hebrew
+- [Home, English](https://yonatanhershko.github.io/KaspiloSite/en/): main page in English
+- [Accessibility statement](https://yonatanhershko.github.io/KaspiloSite/en/accessibility.html): Israeli Standard 5568 / WCAG 2.0 AA
+- [Full text for AI](https://yonatanhershko.github.io/KaspiloSite/llms-full.txt): every FAQ answer in English and Hebrew

@@ -23,6 +23,8 @@ UMAMI = '<script defer src="https://cloud.umami.is/script.js" data-website-id="b
 STORE_IOS = 'https://apps.apple.com/app/id6837977498'
 IOS_ID = '6837977498'
 STORE_ANDROID = 'https://play.google.com/store/apps/details?id=com.kaspilo.app'
+# Privacy policy, terms and support (same page the App Store and Google Play listings link to).
+PRIVACY = 'https://wakeful-wolverine-75e.notion.site/Kaspilo-Privacy-Support-41e9ad375d4f803cb775eb220c31cdde'
 
 APPLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>'
 PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg>'
@@ -36,10 +38,10 @@ C = {
     dir='rtl', locale='he_IL', prefix='', other='en', other_href='en/', other_label='EN', other_name='English',
     title='כספילו · אפליקציה לניהול הוצאות ותקציב משותף',
     desc='כספילו היא אפליקציה פשוטה לניהול הוצאות ותקציב: ארנקים משותפים לזוגות ולמשפחות, יעדי חיסכון, סטטיסטיקה חודשית וזיהוי רכישות ב-Apple Pay. בלי לחבר חשבון בנק.',
-    skip='דילוג לתוכן', menu='תפריט', download='הורדה', download_label='הורדת כספילו', home_label='כספילו, לדף הבית',
+    skip='דילוג לתוכן', menu='תפריט', download='הורדה', download_label='הורדה של כספילו', home_label='כספילו, לדף הבית',
     theme_dark='מעבר למצב לילה', theme_light='מעבר למצב יום', scroll='גללו', new_tab='(נפתח בחלון חדש)',
     nav=[('how', 'ארנקים'), ('stats', 'סטטיסטיקה'), ('notify', 'התראות'), ('save', 'חיסכון'), ('faq', 'שאלות'), ('dev', 'למפתחים')],
-    hero=('כספילו · ניהול הוצאות בלי כאב ראש', 'כל הכסף שלך,<br><em>במקום אחד</em>.', 'רושמים הוצאה בשנייה, רואים לאן הכסף הולך, וחוסכים למה שחשוב.'),
+    hero=('כספילו · ניהול הוצאות בלי כאב ראש', 'כל הכסף שלך,<br><em>במקום אחד</em>.', 'כספילו היא אפליקציה לניהול הוצאות ותקציב משותף לאייפון ולאנדרואיד. רושמים הוצאה בשנייה, רואים לאן הכסף הולך, וחוסכים למה שחשוב.'),
     how=('ארנקים', 'אישי, משפחה <em>ועסק</em>.', 'כמה ארנקים באפליקציה אחת. משתפים ארנק עם בן או בת הזוג, וכולם רואים את אותם מספרים.', 'העבירו עכבר על הארנק. לחיצה מסובבת אותו'),
     coins=('כל שקל נספר', 'הכסף יוצא.<br><em>כספילו ממיינת אותו.</em>', 'כל הוצאה נוחתת בקטגוריה שלה, ככה תמיד יודעים לאן הלך החודש.'),
     stats=('סטטיסטיקה', 'לאן הלך <em>הכסף</em> החודש?', 'העבירו עכבר על עמודה'),
@@ -75,7 +77,7 @@ C = {
            ('משימות מתוזמנות', 'pg_cron רץ כל יום: מנויים שפגו נסגרים, תזכורות חידוש יוצאות כפוש, והאנליטיקה מתעדכנת.'),
            ('CI/CD', 'GitHub Actions בודק כל שינוי, ו-EAS בונה את האפליקציה ל-App Store ול-Google Play.')],
     cta=('הכסף שלך, <em>סוף סוף ברור</em>.', 'מורידים, פותחים ארנק ראשון, ורושמים הוצאה ראשונה תוך פחות מדקה.'),
-    footer='© 2026 כספילו', a11y_link='הצהרת נגישות',
+    footer='© 2026 כספילו', a11y_link='הצהרת נגישות', privacy_link='פרטיות, תנאי שימוש ותמיכה', logo_alt='כספילו',
     store_ios='הורדה מ-App Store', store_android='הורדה מ-Google Play',
     a11y_menu=dict(open='תפריט נגישות', title='נגישות', text='הגדלת טקסט', contrast='ניגודיות גבוהה', calm='עצירת אנימציות', links='הדגשת קישורים', reset='איפוס'),
     a11y_title='הצהרת נגישות · כספילו',
@@ -109,7 +111,7 @@ C = {
     skip='Skip to content', menu='Menu', download='Download', download_label='Download Kaspilo', home_label='Kaspilo, home',
     theme_dark='Switch to night mode', theme_light='Switch to day mode', scroll='Scroll', new_tab='(opens in a new tab)',
     nav=[('how', 'Wallets'), ('stats', 'Insights'), ('notify', 'Notifications'), ('save', 'Savings'), ('faq', 'FAQ'), ('dev', 'Developers')],
-    hero=('Kaspilo · Expense tracking without the headache', 'All your money,<br><em>in one place</em>.', 'Log an expense in a second, see where your money goes, and save for what matters.'),
+    hero=('Kaspilo · Expense tracking without the headache', 'All your money,<br><em>in one place</em>.', 'Kaspilo is an expense tracker and shared budget app for iPhone and Android. Log an expense in a second, see where your money goes, and save for what matters.'),
     how=('Wallets', 'Personal, family <em>and business</em>.', 'Several wallets in one app. Share a wallet with your partner and everyone sees the same numbers.', 'Hover over the wallet. Click to spin it'),
     coins=('Every shekel counts', 'Money goes out.<br><em>Kaspilo sorts it.</em>', 'Every expense lands in its own category, so you always know where the month went.'),
     stats=('Insights', 'Where did the <em>money</em> go this month?', 'Hover over a column'),
@@ -145,7 +147,7 @@ C = {
            ('Scheduled jobs', 'pg_cron runs daily: expired plans close, renewal reminders go out as push, and analytics roll up.'),
            ('CI/CD', 'GitHub Actions checks every change, and EAS builds the app for the App Store and Google Play.')],
     cta=('Your money, <em>finally clear</em>.', 'Download, open your first wallet, and log your first expense in under a minute.'),
-    footer='© 2026 Kaspilo', a11y_link='Accessibility statement',
+    footer='© 2026 Kaspilo', a11y_link='Accessibility statement', privacy_link='Privacy, terms and support', logo_alt='Kaspilo',
     store_ios='Download on the App Store', store_android='Get it on Google Play',
     a11y_menu=dict(open='Accessibility menu', title='Accessibility', text='Larger text', contrast='High contrast', calm='Stop animations', links='Highlight links', reset='Reset'),
     a11y_title='Accessibility statement · Kaspilo',
@@ -211,8 +213,13 @@ def head(L, lang, page, title, desc, redirect):
 <meta property="og:image" content="{BASE}assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{title}">
 <meta property="og:locale" content="{L['locale']}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{BASE}assets/og-image.jpg">
+<meta name="twitter:image:alt" content="{title}">
 <meta name="apple-itunes-app" content="app-id={IOS_ID}">
 <link rel="icon" href="{pre}assets/logo.png" type="image/png">
 <link rel="apple-touch-icon" href="{pre}assets/apple-touch-icon.png">
@@ -238,10 +245,10 @@ def nav(L, lang, home=False):
   burger = f'<button class="iconbtn burger" aria-label="{L["menu"]}" aria-expanded="false" aria-controls="navlinks"><i></i><i></i><i></i></button>' if home else ''
   home_href = '#top' if home else ('./' if lang == 'he' else './')
   return f'''<nav aria-label="{'ניווט ראשי' if lang == 'he' else 'Main'}">
-  <a class="brand" href="{home_href}" aria-label="{L['home_label']}"><img class="brand-logo logo-day" src="{pre}assets/logo-day.webp" alt="" width="134" height="38"><img class="brand-logo logo-night" src="{pre}assets/logo-night.webp" alt="" width="134" height="38"></a>{menu}
+  <a class="brand" href="{home_href}" aria-label="{L['home_label']}"><img class="brand-logo logo-day" src="{pre}assets/logo-day.webp" alt="{L['logo_alt']}" width="134" height="38"><img class="brand-logo logo-night" src="{pre}assets/logo-night.webp" alt="{L['logo_alt']}" width="134" height="38"></a>{menu}
   <div class="navend">
     <div class="socials">{socials}</div>
-    <a class="iconbtn lang" href="{L['other_href']}{'' if home else 'accessibility.html'}" hreflang="{L['other']}" lang="{L['other']}" data-lang="{L['other']}" aria-label="{L['other_name']}">{L['other_label']}</a>
+    <a class="iconbtn lang" href="{L['other_href']}{'' if home else 'accessibility.html'}" hreflang="{L['other']}" lang="{L['other']}" data-lang="{L['other']}" aria-label="{L['other_label']} · {L['other_name']}">{L['other_label']}</a>
     <button class="iconbtn theme" type="button" aria-pressed="false" data-label-dark="{L['theme_dark']}" data-label-light="{L['theme_light']}" aria-label="{L['theme_dark']}">{SUN}{MOON}</button>
     {f'<a class="dl" data-store data-new-tab="{L["new_tab"]}" href="#download" aria-label="{L["download_label"]}">{L["download"]}</a>' if home else ''}
     {burger}
@@ -251,8 +258,8 @@ def nav(L, lang, home=False):
 
 def stores(L):
   return (f'<div class="stores reveal">'
-          f'<a class="sbtn apple" href="{STORE_IOS}" target="_blank" rel="noopener" aria-label="{L["store_ios"]} {L["new_tab"]}">{APPLE}<span><small>Download on the</small>App Store</span></a>'
-          f'<a class="sbtn google" href="{STORE_ANDROID}" target="_blank" rel="noopener" aria-label="{L["store_android"]} {L["new_tab"]}">{PLAY}<span><small>GET IT ON</small>Google Play</span></a>'
+          f'<a class="sbtn apple" href="{STORE_IOS}" target="_blank" rel="noopener">{APPLE}<span lang="en"><small>Download on the</small> App Store</span><span class="sr-only">{L["new_tab"]}</span></a>'
+          f'<a class="sbtn google" href="{STORE_ANDROID}" target="_blank" rel="noopener">{PLAY}<span lang="en"><small>GET IT ON</small> Google Play</span><span class="sr-only">{L["new_tab"]}</span></a>'
           f'</div>')
 
 
@@ -295,21 +302,25 @@ def jsonld(L, lang):
     '@graph': [
       {'@type': 'Organization', '@id': BASE + '#org', 'name': 'Kaspilo', 'alternateName': 'כספילו', 'url': BASE,
        'logo': {'@type': 'ImageObject', 'url': BASE + 'assets/logo.png'}, 'email': 'mykaspilo@gmail.com',
+       'contactPoint': {'@type': 'ContactPoint', 'contactType': 'customer support', 'email': 'mykaspilo@gmail.com',
+                        'url': PRIVACY, 'availableLanguage': ['he', 'en']},
        'foundingLocation': {'@type': 'Country', 'name': 'Israel'}, 'areaServed': 'IL',
-       'sameAs': [IG, STORE_IOS, STORE_ANDROID], 'founder': {'@id': BASE + '#founder'}},
+       'sameAs': [IG, LI, STORE_IOS, STORE_ANDROID], 'founder': {'@id': BASE + '#founder'}},
       founder,
       {'@type': 'WebSite', '@id': BASE + '#site', 'name': 'Kaspilo', 'alternateName': 'כספילו', 'url': BASE,
        'inLanguage': ['he', 'en'], 'publisher': {'@id': BASE + '#org'}},
       {'@type': 'WebPage', '@id': page + '#page', 'url': page, 'name': L['title'], 'description': L['desc'],
        'inLanguage': lang, 'isPartOf': {'@id': BASE + '#site'}, 'about': {'@id': BASE + '#app'},
        'primaryImageOfPage': BASE + 'assets/og-image.jpg', 'dateModified': UPDATED,
-       'speakable': {'@type': 'SpeakableSpecification', 'cssSelector': ['h1', '.faq-side .bubble > p']}},
+       'speakable': {'@type': 'SpeakableSpecification', 'cssSelector': ['h1', 'h1 + .lead', '.faq-side .bubble > p']}},
       {'@type': 'MobileApplication', '@id': BASE + '#app', 'name': 'Kaspilo', 'alternateName': 'כספילו',
        'operatingSystem': 'iOS, Android', 'applicationCategory': 'FinanceApplication',
        'applicationSubCategory': 'Budgeting and expense tracking', 'description': L['desc'],
        'featureList': FEATURES[lang], 'inLanguage': ['he', 'en', 'es'], 'availableLanguage': ['he', 'en', 'es'],
        'countriesSupported': 'IL', 'url': page, 'downloadUrl': [STORE_IOS, STORE_ANDROID], 'installUrl': STORE_IOS,
-       'sameAs': [STORE_IOS, STORE_ANDROID], 'image': BASE + 'assets/og-image.jpg', 'dateModified': UPDATED,
+       'sameAs': [STORE_IOS, STORE_ANDROID], 'image': BASE + 'assets/og-image.jpg',
+       'screenshot': {'@type': 'ImageObject', 'url': BASE + 'assets/og-image.jpg', 'width': 1200, 'height': 630},
+       'dateModified': UPDATED,
        'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'ILS', 'category': 'free trial',
                   'description': '14-day free trial, then a monthly or yearly subscription' if lang == 'en'
                                  else '14 ימי ניסיון בחינם, ואחר כך מנוי חודשי או שנתי'},
@@ -341,7 +352,7 @@ def home(lang):
 </head>
 <body class="loading" id="top">
 <a class="skip" href="#main">{L['skip']}</a>
-<div id="loader" aria-hidden="true"><img class="logo-day" src="{pre}assets/logo-day.webp" alt="" width="300" height="85"><img class="logo-night" src="{pre}assets/logo-night.webp" alt="" width="300" height="85"><i></i></div>
+<div id="loader" aria-hidden="true"><img class="logo-day" src="{pre}assets/logo-day.webp" alt="" width="300" height="85" fetchpriority="high"><img class="logo-night" src="{pre}assets/logo-night.webp" alt="" width="300" height="85" fetchpriority="high"><i></i></div>
 <div class="backdrop" aria-hidden="true"></div>
 <canvas id="gl" aria-hidden="true"></canvas>
 <div id="tip" aria-hidden="true"></div>
@@ -443,6 +454,7 @@ def a11y_menu(L):
 def footer(L):
   return f'''<footer>
   <p>{L['footer']}</p>
+  <a href="{PRIVACY}" target="_blank" rel="noopener">{L['privacy_link']}<span class="sr-only"> {L['new_tab']}</span></a>
   <a href="accessibility.html">{L['a11y_link']}</a>
 </footer>
 {a11y_menu(L)}'''
@@ -552,6 +564,7 @@ def llms(full=False):
          '- Price: 14-day free trial, then a monthly or yearly subscription',
          '- Does not connect to bank accounts. Not a bank, and gives no financial advice.',
          '- Contact: mykaspilo@gmail.com',
+         f'- Privacy policy, terms and support: {PRIVACY}',
          f'- Instagram: {IG}',
          f'- Last updated: {UPDATED}', '',
          '## Features', *[f'- {x}' for x in FEATURES['en']], '',
@@ -559,6 +572,8 @@ def llms(full=False):
          f'- [Home, Hebrew]({url("he")}): main page in Hebrew',
          f'- [Home, English]({url("en")}): main page in English',
          f'- [Accessibility statement]({url("en", "accessibility.html")}): Israeli Standard 5568 / WCAG 2.0 AA',
+         f'- [Accessibility statement, Hebrew]({url("he", "accessibility.html")}): הצהרת נגישות',
+         f'- [Privacy policy, terms and support]({PRIVACY}): the same page the App Store and Google Play listings link to',
          f'- [Full text for AI]({BASE}llms-full.txt): every FAQ answer in English and Hebrew', '']
   if full:
     for lang, title in (('en', 'FAQ (English)'), ('he', 'שאלות נפוצות (עברית)')):

@@ -67,8 +67,13 @@ nav.querySelectorAll('.navlinks a').forEach((a) => a.addEventListener('click', (
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); burger?.focus(); } });
 
 /* ---------- text reveals ---------- */
-const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('in', e.isIntersecting)), { threshold: 0.3 });
-document.querySelectorAll('section').forEach((s) => io.observe(s));
+// shown when 30% of the block is on screen, or when it fills 30% of the screen
+// (a block taller than ~3 screens, like the FAQ on a phone, never reaches 30% of itself)
+const io = new IntersectionObserver((es) => es.forEach((e) => {
+  const seen = e.intersectionRatio >= 0.3 || e.intersectionRect.height >= innerHeight * 0.3;
+  e.target.classList.toggle('in', seen);
+}), { threshold: Array.from({ length: 21 }, (_, i) => i / 20) });
+document.querySelectorAll('section, .mapwrap').forEach((s) => io.observe(s));
 
 /* ---------- loader: hide once the 3D scene draws, or after a few seconds anyway ---------- */
 let loaded = false;

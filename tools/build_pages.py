@@ -26,10 +26,15 @@ STORE_ANDROID = 'https://play.google.com/store/apps/details?id=com.kaspilo.app'
 # Privacy policy, terms and support (same page the App Store and Google Play listings link to).
 PRIVACY = 'https://wakeful-wolverine-75e.notion.site/Kaspilo-Privacy-Support-41e9ad375d4f803cb775eb220c31cdde'
 
+# "Your money map" survey (Google Form, Hebrew): short questionnaire before a Zoom call.
+SURVEY = 'https://docs.google.com/forms/d/e/1FAIpQLScU-YYCuBnRg9MtivJd-E5lXvf9zbECI70hrnYajblcBRB4Yg/viewform'
+
 APPLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>'
 PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg>'
 IG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>'
 LI_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg>'
+FORM_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/><rect x="9" y="2.5" width="6" height="4" rx="1.4"/><path d="M8.5 13.5l2.3 2.3 4.7-4.8"/></svg>'
+ARROW = '<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
 SUN = '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>'
 MOON = '<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'
 
@@ -64,6 +69,11 @@ C = {
       ('איך מתחילים?', 'מורידים את כספילו מ-App Store או מ-Google Play, פותחים ארנק ראשון ורושמים הוצאה ראשונה. כל התהליך לוקח פחות מדקה, ו-14 הימים הראשונים בחינם.'),
       ('מי עומד מאחורי כספילו?', 'כספילו פותחה בישראל על ידי יונתן הרשקו, מפתח תוכנה שבנה את האפליקציה, את השרת ואת האתר. אפשר לפנות אלינו בכתובת <a href="mailto:mykaspilo@gmail.com">mykaspilo@gmail.com</a>.'),
     ],
+    money_map=dict(
+      title='המפה <em>הכספית שלכם</em>.',
+      text='אנחנו מזמינים אתכם לענות על שאלון קצר, ומשם להמשיך יחד לשיחת זום. נציב יעדים, נעבור על ההוצאות וההכנסות, נראה לאן הכסף הולך, ונגלה כמה באמת נשאר כל חודש. ככה נטמיע התנהלות כלכלית בריאה, ואת הכול נכניס לאפליקציה של כספילו, כדי שהמפה תישאר איתכם, ותמשיך גם אחרי השיחה.',
+      button='למילוי השאלון הקצר', free='השאלון והשיחה בחינם, בלי שום תשלום.', note='שיחת זום של 30 דקות. ליווי פיננסי, לא ייעוץ.',
+      stops=('שאלון קצר', 'זום', 'המפה שלכם'), alt='מסלול על מפה: שאלון קצר, שיחת זום, והמפה הכספית שלכם'),
     side_what=('מה זה כספילו?', 'כספילו היא אפליקציה לניהול הוצאות ותקציב אישי ומשפחתי, לאייפון ולאנדרואיד: רושמים הוצאה בשנייה, רואים לאן הכסף הולך בסטטיסטיקה חודשית, וחוסכים ליעדים. בלי לחבר חשבון בנק.'),
     side_who=('למי זה מתאים?', [
       'למי שרוצה לעקוב בקלות אחר ההכנסות וההוצאות ולקבל תמונה ברורה של מצב הכסף.',
@@ -134,6 +144,11 @@ C = {
       ('How do I get started?', 'Download Kaspilo from the App Store or Google Play, open your first wallet and log your first expense. It takes under a minute, and the first 14 days are free.'),
       ('Who is behind Kaspilo?', 'Kaspilo was built in Israel by Yonatan Hershko, a software developer who made the app, the backend and this site. You can reach us at <a href="mailto:mykaspilo@gmail.com">mykaspilo@gmail.com</a>.'),
     ],
+    money_map=dict(
+      title='Your <em>money map</em>.',
+      text="We'd love you to answer a short survey, then join us for a Zoom call. We'll set goals, go over your expenses and income, see where the money goes, and find out how much is really left each month. That's how we'll build healthy money habits, and we'll put it all into the Kaspilo app so the map stays with you and keeps going after the call.",
+      button='Take the short survey', free='The survey and the call are free. Nothing to pay.', note='A 30-minute Zoom call. Financial coaching, not financial advice. The survey is in Hebrew.',
+      stops=('Short survey', 'Zoom', 'Your map'), alt='A route on a map: short survey, Zoom call, and your money map'),
     side_what=('What is Kaspilo?', 'Kaspilo is a personal and family expense and budget app for iPhone and Android: log an expense in a second, see where your money goes with monthly insights, and save toward your goals. No bank account needed.'),
     side_who=('Who is it for?', [
       'Anyone who wants to track income and expenses easily and get a clear picture of their money.',
@@ -261,6 +276,38 @@ def stores(L):
           f'<a class="sbtn apple" href="{STORE_IOS}" target="_blank" rel="noopener">{APPLE}<span lang="en"><small>Download on the</small> App Store</span><span class="sr-only">{L["new_tab"]}</span></a>'
           f'<a class="sbtn google" href="{STORE_ANDROID}" target="_blank" rel="noopener">{PLAY}<span lang="en"><small>GET IT ON</small> Google Play</span><span class="sr-only">{L["new_tab"]}</span></a>'
           f'</div>')
+
+
+def money_map(L):
+  """Survey card under the FAQ. A <div>, not a <section>: the 3D story counts sections."""
+  M = L['money_map']
+  rtl = L['dir'] == 'rtl'
+  x = (lambda v: v) if rtl else (lambda v: 580 - v)  # the route follows the reading direction
+  flip = '' if rtl else ' transform="translate(580 0) scale(-1 1)"'
+  survey, zoom, result = M['stops']
+  return f'''<div class="panel mapwrap" id="money-map">
+  <div class="mapcard reveal">
+    <div>
+      <h2>{M['title']}</h2>
+      <p class="lead">{M['text']}</p>
+      <a class="sbtn quiz" href="{SURVEY}" target="_blank" rel="noopener">{FORM_SVG}<span>{M['button']}</span>{ARROW}<span class="sr-only">{L['new_tab']}</span></a>
+      <p class="free">{M['free']}</p>
+      <p class="note">{M['note']}</p>
+    </div>
+    <svg class="mapart" viewBox="0 0 580 330" role="img" aria-label="{M['alt']}">
+      <g{flip}>
+        <path class="p1" d="M4 30L194 6V298L4 322z"/><path class="p2" d="M194 6L386 30V322L194 298z"/><path class="p1" d="M386 30L576 6V298L386 322z"/>
+        <path class="land" d="M4 236C60 206 110 262 194 230V298L4 322z"/><path class="land" d="M386 30L576 6V84C520 112 440 66 386 92z"/>
+        <path class="fold" d="M194 6V298M386 30V322"/>
+        <path class="route" d="M480 226C420 262 360 236 330 190S252 130 214 158S150 136 104 134"/>
+        <circle class="stop" cx="480" cy="226" r="11"/><circle class="stop" cx="300" cy="153" r="11"/>
+        <g class="pin"><path d="M104 134c-20-25-29-34-29-48a29 29 0 0 1 58 0c0 14-9 23-29 48z"/><circle cx="104" cy="85" r="10"/></g>
+        <path class="edge" d="M4 30L194 6L386 30L576 6V298L386 322L194 298L4 322z"/>
+      </g>
+      <text x="{x(480)}" y="270">{survey}</text><text x="{x(300)}" y="126">{zoom}</text><text x="{x(104)}" y="188">{result}</text>
+    </svg>
+  </div>
+</div>'''
 
 
 def story(L, sid, parts, extra='', cls=''):
@@ -400,6 +447,7 @@ def home(lang):
     </aside>
   </div>
 </section>
+{money_map(L)}
 {story(L, 'dev', L['dev'], f'''
     <ul class="chips reveal">{chips}</ul>''')}
 

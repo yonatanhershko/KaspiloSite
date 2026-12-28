@@ -173,7 +173,7 @@ p.lead { font-size: 19px; line-height: 1.55; color: var(--muted); margin: 0 0 26
 .progress { position: fixed; inset-inline-end: 22px; top: 50%; transform: translateY(-50%); z-index: 20; display: flex; flex-direction: column; gap: 10px; }
 .progress i { width: 6px; height: 6px; border-radius: 50%; background: rgba(120,140,130,.35); transition: all .3s; }
 .progress i.on { background: var(--primary-ink); height: 22px; border-radius: 6px; }
-.hud { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 20; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; transition: opacity .4s; }
+.hud { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 20; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; transition: opacity .4s; pointer-events: none; } /* never eats taps, even when faded out */
 .hud .mouse { width: 18px; height: 28px; border: 2px solid var(--muted); border-radius: 10px; position: relative; }
 .hud .mouse::after { content: ''; position: absolute; left: 50%; top: 5px; width: 2px; height: 6px; margin-left: -1px; background: var(--muted); border-radius: 2px; animation: wheel 1.6s infinite; }
 @keyframes wheel { to { transform: translateY(8px); opacity: 0; } }
@@ -239,6 +239,8 @@ section.panel { display: block; min-height: auto; padding: 14vh 6vw; pointer-eve
 @keyframes maproute { to { stroke-dashoffset: -20; } }
 @keyframes mappin { 50% { transform: translateY(-8px); } }
 
+.card .back { color: var(--primary-ink); font-weight: 600; pointer-events: auto; }
+
 /* ---------- footer ---------- */
 footer { position: relative; z-index: 3; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; padding: 22px 7vw; padding-inline-start: calc(7vw + 64px); background: var(--tint); border-top: 1px solid var(--line-soft); transition: background .4s; }
 footer p { margin: 0; color: var(--muted); font-size: 14px; flex: 1; }
@@ -271,6 +273,7 @@ footer a { color: var(--text); font-size: 14px; }
   .stores { justify-content: center; }
   .facts { grid-template-columns: 1fr; }
   .arch { padding: 22px; }
+  .devpage section:first-of-type { align-items: flex-start; padding-top: 58vh; } /* wallet on top, text under it */
 }
 @media (max-width: 480px) {
   nav { padding: 14px 4vw; gap: 8px; }

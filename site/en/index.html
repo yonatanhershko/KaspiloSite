@@ -58,7 +58,7 @@
 <nav aria-label="Main">
   <a class="brand" href="#top" aria-label="Kaspilo, home"><img class="brand-logo logo-day" src="../assets/logo-day.webp" alt="Kaspilo" width="134" height="38"><img class="brand-logo logo-night" src="../assets/logo-night.webp" alt="Kaspilo" width="134" height="38"></a>
   <div class="navlinks" id="navlinks">
-    <a href="#how">Wallets</a><a href="#stats">Insights</a><a href="#notify">Notifications</a><a href="#save">Savings</a><a href="#faq">FAQ</a><a href="#dev">Developers</a>
+    <a href="#how">Wallets</a><a href="#stats">Insights</a><a href="#notify">Notifications</a><a href="#save">Savings</a><a href="#faq">FAQ</a>
     <div class="socials soc-menu"><a class="soc ig" href="https://www.instagram.com/kaspilo_" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><span class="lbl">Instagram</span></a><a class="soc li" href="https://www.linkedin.com/in/yonatan-hershko-022718255" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg><span class="lbl">LinkedIn</span></a></div>
   </div>
   <div class="navend">
@@ -186,28 +186,6 @@
     </svg>
   </div>
 </div>
-
-<section id="dev">
-  <div class="card">
-    <h2 class="reveal">What's <em>inside the wallet</em>?</h2>
-    <p class="lead reveal">One monorepo: an Expo app, a Next.js dashboard and Supabase on the backend. Every change is tested and built in GitHub Actions. Amounts are stored as whole numbers in agorot, so no shekel ever gets rounded.</p>
-    <ul class="chips reveal"><li>TypeScript</li><li>Expo</li><li>Next.js 16</li><li>Supabase</li><li>Firebase</li><li>Xcode</li><li>GitHub Actions</li></ul>
-  </div>
-</section>
-
-<section class="panel" aria-labelledby="arch-title">
-  <div class="arch reveal">
-    <h2 id="arch-title">How it all <em>connects</em>.</h2>
-    <p class="lead" style="margin:0">The app and the dashboard talk to the same Supabase. Permissions are enforced in the database itself, not in client code.</p>
-    <img src="../assets/architecture.svg" alt="Kaspilo architecture diagram: the Expo app and the Next.js dashboard connect to one Supabase backend (auth, Edge Functions, API, daily jobs and PostgreSQL with RLS). Subscriptions go through RevenueCat, push goes through Expo Push to APNs and Firebase, and builds and deploys run on GitHub Actions and EAS" width="1280" height="884" loading="lazy" decoding="async">
-    <div class="facts">
-      <div><h3>Row-level security</h3><p>An RLS policy on every table: nobody reads data that isn't theirs. Money tables also check for an active subscription.</p></div>
-      <div><h3>Scheduled jobs</h3><p>pg_cron runs daily: expired plans close, renewal reminders go out as push, and analytics roll up.</p></div>
-      <div><h3>CI/CD</h3><p>GitHub Actions checks every change, and EAS builds the app for the App Store and Google Play.</p></div>
-    </div>
-  </div>
-</section>
-
 <section class="center top" id="download">
   <div class="card">
     <h2 class="reveal">Your money, <em>finally clear</em>.</h2>
@@ -221,6 +199,7 @@
   <p>© 2026 Kaspilo</p>
   <a href="https://wakeful-wolverine-75e.notion.site/Kaspilo-Privacy-Support-41e9ad375d4f803cb775eb220c31cdde" target="_blank" rel="noopener">Privacy, terms and support<span class="sr-only"> (opens in a new tab)</span></a>
   <a href="accessibility.html">Accessibility statement</a>
+  <a href="developers.html">For developers</a>
 </footer>
 <div class="a11y">
   <button class="a11y-btn" type="button" aria-expanded="false" aria-controls="a11y-panel" aria-label="Accessibility menu" title="Accessibility menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8" fill="currentColor" stroke="none"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5M12 14.5l-3 6M12 14.5l3 6"/></svg></button>

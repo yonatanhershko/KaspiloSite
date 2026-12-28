@@ -15,6 +15,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kaspilo.com/"/>
   </url>
   <url>
+    <loc>https://kaspilo.com/developers.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://kaspilo.com/developers.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kaspilo.com/en/developers.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kaspilo.com/developers.html"/>
+  </url>
+  <url>
+    <loc>https://kaspilo.com/en/developers.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://kaspilo.com/developers.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kaspilo.com/en/developers.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kaspilo.com/developers.html"/>
+  </url>
+  <url>
     <loc>https://kaspilo.com/accessibility.html</loc>
     <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="he" href="https://kaspilo.com/accessibility.html"/>

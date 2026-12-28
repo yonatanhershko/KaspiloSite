@@ -44,7 +44,7 @@ C = {
     desc='כספילו היא אפליקציה פשוטה לניהול הוצאות ותקציב: ארנקים משותפים לזוגות ולמשפחות, יעדי חיסכון, סטטיסטיקה חודשית וזיהוי רכישות ב-Apple Pay. בלי לחבר חשבון בנק.',
     skip='דילוג לתוכן', menu='תפריט', download='הורדה', download_label='הורדה של כספילו', home_label='כספילו, לדף הבית',
     theme_dark='מעבר למצב לילה', theme_light='מעבר למצב יום', scroll='גללו', new_tab='(נפתח בחלון חדש)',
-    nav=[('how', 'ארנקים'), ('stats', 'סטטיסטיקה'), ('notify', 'התראות'), ('save', 'חיסכון'), ('faq', 'שאלות'), ('dev', 'למפתחים')],
+    nav=[('how', 'ארנקים'), ('stats', 'סטטיסטיקה'), ('notify', 'התראות'), ('save', 'חיסכון'), ('faq', 'שאלות')],
     hero=('כספילו · ניהול הוצאות בלי כאב ראש', 'כל הכסף שלך,<br><em>במקום אחד</em>.', 'כספילו היא אפליקציה לניהול הוצאות ותקציב משותף לאייפון ולאנדרואיד. רושמים הוצאה בשנייה, רואים לאן הכסף הולך, וחוסכים למה שחשוב.'),
     how=('ארנקים', 'אישי, משפחה <em>ועסק</em>.', 'כמה ארנקים באפליקציה אחת. משתפים ארנק עם בן או בת הזוג, וכולם רואים את אותם מספרים.', 'העבירו עכבר על הארנק. לחיצה מסובבת אותו'),
     coins=('כל שקל נספר', 'הכסף יוצא.<br><em>כספילו ממיינת אותו.</em>', 'כל הוצאה נוחתת בקטגוריה שלה, ככה תמיד יודעים לאן הלך החודש.'),
@@ -112,6 +112,8 @@ C = {
       ('p', 'תאריך עדכון ההצהרה: 3 בדצמבר 2026.'),
     ],
     back='חזרה לדף הבית',
+    dev_title='למפתחים · איך כספילו בנויה',
+    dev_desc='איך כספילו בנויה: אפליקציית Expo, דשבורד Next.js ו-Supabase, עם הרשאות RLS במסד הנתונים, GitHub Actions ו-EAS.',
   ),
   'en': dict(
     dir='ltr', locale='en_US', prefix='../', other='he', other_href='../', other_label='עב', other_name='עברית',
@@ -119,7 +121,7 @@ C = {
     desc='Kaspilo is a simple expense and budget app: shared wallets for couples and families, savings goals, monthly insights and Apple Pay purchase detection. No bank account needed.',
     skip='Skip to content', menu='Menu', download='Download', download_label='Download Kaspilo', home_label='Kaspilo, home',
     theme_dark='Switch to night mode', theme_light='Switch to day mode', scroll='Scroll', new_tab='(opens in a new tab)',
-    nav=[('how', 'Wallets'), ('stats', 'Insights'), ('notify', 'Notifications'), ('save', 'Savings'), ('faq', 'FAQ'), ('dev', 'Developers')],
+    nav=[('how', 'Wallets'), ('stats', 'Insights'), ('notify', 'Notifications'), ('save', 'Savings'), ('faq', 'FAQ')],
     hero=('Kaspilo · Expense tracking without the headache', 'All your money,<br><em>in one place</em>.', 'Kaspilo is an expense tracker and shared budget app for iPhone and Android. Log an expense in a second, see where your money goes, and save for what matters.'),
     how=('Wallets', 'Personal, family <em>and business</em>.', 'Several wallets in one app. Share a wallet with your partner and everyone sees the same numbers.', 'Hover over the wallet. Click to spin it'),
     coins=('Every shekel counts', 'Money goes out.<br><em>Kaspilo sorts it.</em>', 'Every expense lands in its own category, so you always know where the month went.'),
@@ -187,6 +189,8 @@ C = {
       ('p', 'Last updated: December 3, 2026.'),
     ],
     back='Back to the home page',
+    dev_title='For developers · How Kaspilo is built',
+    dev_desc='How Kaspilo is built: an Expo app, a Next.js dashboard and Supabase, with RLS permissions in the database, GitHub Actions and EAS.',
   ),
 }
 
@@ -246,7 +250,7 @@ def head(L, lang, page, title, desc, redirect):
 {UMAMI}'''
 
 
-def nav(L, lang, home=False):
+def nav(L, lang, home=False, page='accessibility.html'):
   pre = L['prefix']
   links = ''.join(f'<a href="#{i}">{t}</a>' for i, t in L['nav']) if home else ''
   socials = (f'<a class="soc ig" href="{IG}" target="_blank" rel="noopener" aria-label="Instagram {L["new_tab"]}">{IG_SVG}<span class="lbl">Instagram</span></a>'
@@ -262,7 +266,7 @@ def nav(L, lang, home=False):
   <a class="brand" href="{home_href}" aria-label="{L['home_label']}"><img class="brand-logo logo-day" src="{pre}assets/logo-day.webp" alt="{L['logo_alt']}" width="134" height="38"><img class="brand-logo logo-night" src="{pre}assets/logo-night.webp" alt="{L['logo_alt']}" width="134" height="38"></a>{menu}
   <div class="navend">
     <div class="socials">{socials}</div>
-    <a class="iconbtn lang" href="{L['other_href']}{'' if home else 'accessibility.html'}" hreflang="{L['other']}" lang="{L['other']}" data-lang="{L['other']}" aria-label="{L['other_label']} · {L['other_name']}">{L['other_label']}</a>
+    <a class="iconbtn lang" href="{L['other_href']}{'' if home else page}" hreflang="{L['other']}" lang="{L['other']}" data-lang="{L['other']}" aria-label="{L['other_label']} · {L['other_name']}">{L['other_label']}</a>
     <button class="iconbtn theme" type="button" aria-pressed="false" data-label-dark="{L['theme_dark']}" data-label-light="{L['theme_light']}" aria-label="{L['theme_dark']}">{SUN}{MOON}</button>
     {f'<a class="dl" data-store data-new-tab="{L["new_tab"]}" href="#download" aria-label="{L["download_label"]}">{L["download"]}</a>' if home else ''}
     {burger}
@@ -383,8 +387,6 @@ def home(lang):
   pre = L['prefix']
   faq = '\n'.join(f'      <details><summary>{q}<b aria-hidden="true"></b></summary><p>{a}</p></details>' for q, a in L['faq'])
   who = '\n'.join(f'          <li>{x}</li>' for x in L['side_who'][1])
-  facts = '\n'.join(f'      <div><h3>{t}</h3><p>{d}</p></div>' for t, d in L['facts'])
-  chips = ''.join(f'<li>{c}</li>' for c in ['TypeScript', 'Expo', 'Next.js 16', 'Supabase', 'Firebase', 'Xcode', 'GitHub Actions'])
   return f'''{head(L, lang, '', L['title'], L['desc'], True)}
 <script type="importmap">
 {{ "imports": {{
@@ -447,20 +449,6 @@ def home(lang):
   </div>
 </section>
 {money_map(L)}
-{story(L, 'dev', L['dev'], f'''
-    <ul class="chips reveal">{chips}</ul>''')}
-
-<section class="panel" aria-labelledby="arch-title">
-  <div class="arch reveal">
-    <h2 id="arch-title">{L['arch'][1]}</h2>
-    <p class="lead" style="margin:0">{L['arch'][2]}</p>
-    <img src="{pre}assets/architecture.svg" alt="{L['arch'][3]}" width="1280" height="884" loading="lazy" decoding="async">
-    <div class="facts">
-{facts}
-    </div>
-  </div>
-</section>
-
 <section class="center top" id="download">
   <div class="card">
     <h2 class="reveal">{L['cta'][0]}</h2>
@@ -503,6 +491,7 @@ def footer(L):
   <p>{L['footer']}</p>
   <a href="{PRIVACY}" target="_blank" rel="noopener">{L['privacy_link']}<span class="sr-only"> {L['new_tab']}</span></a>
   <a href="accessibility.html">{L['a11y_link']}</a>
+  <a href="developers.html">{L['dev'][0]}</a>
 </footer>
 {a11y_menu(L)}'''
 
@@ -528,6 +517,65 @@ def a11y_page(lang):
 </main>
 {footer(L)}
 <script type="module" src="{L['prefix']}js/ui.js"></script>
+</body>
+</html>
+'''
+
+
+def dev_page(lang):
+  L = C[lang]
+  pre = L['prefix']
+  here = url(lang, 'developers.html')
+  facts = '\n'.join(f'      <div><h3>{t}</h3><p>{d}</p></div>' for t, d in L['facts'])
+  chips = ''.join(f'<li>{c}</li>' for c in ['TypeScript', 'Expo', 'Next.js 16', 'Supabase', 'Firebase', 'Xcode', 'GitHub Actions'])
+  data = json.dumps({'@context': 'https://schema.org', '@type': 'WebPage', '@id': here + '#page', 'url': here,
+                     'name': L['dev_title'], 'description': L['dev_desc'], 'inLanguage': lang, 'dateModified': UPDATED,
+                     'isPartOf': {'@id': BASE + '#site'}, 'about': {'@id': BASE + '#app'},
+                     'author': {'@id': BASE + '#founder'}}, ensure_ascii=False)
+  return f'''{head(L, lang, 'developers.html', L['dev_title'], L['dev_desc'], True)}
+<script type="importmap">
+{{ "imports": {{
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+}} }}
+</script>
+<script type="application/ld+json">{data}</script>
+<noscript><style>.reveal{{opacity:1!important;transform:none!important}}</style></noscript>
+</head>
+<body id="top" class="devpage">
+<a class="skip" href="#main">{L['skip']}</a>
+<div class="backdrop" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="tip" aria-hidden="true"></div>
+
+{nav(L, lang, page='developers.html')}
+
+<main id="main" tabindex="-1">
+<section>
+  <div class="card">
+    <h1 class="reveal">{L['dev'][1]}</h1>
+    <p class="lead reveal">{L['dev'][2]}</p>
+    <ul class="chips reveal">{chips}</ul>
+    <p class="reveal"><a class="back" href="./">{L['back']}</a></p>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="arch-title">
+  <div class="arch reveal">
+    <h2 id="arch-title">{L['arch'][1]}</h2>
+    <p class="lead" style="margin:0">{L['arch'][2]}</p>
+    <img src="{pre}assets/architecture.svg" alt="{L['arch'][3]}" width="1280" height="884" loading="lazy" decoding="async">
+    <div class="facts">
+{facts}
+    </div>
+  </div>
+</section>
+</main>
+
+{footer(L)}
+
+<script type="module" src="{pre}js/ui.js"></script>
+<script type="module" src="{pre}js/dev.js"></script>
 </body>
 </html>
 '''
@@ -562,7 +610,7 @@ def not_found():
 
 def sitemap():
   rows = []
-  for page in ['', 'accessibility.html']:
+  for page in ['', 'developers.html', 'accessibility.html']:
     for lang in ['he', 'en']:
       rows.append(f'''  <url>
     <loc>{url(lang, page)}</loc>
@@ -618,6 +666,8 @@ def llms(full=False):
          '## Pages',
          f'- [Home, Hebrew]({url("he")}): main page in Hebrew',
          f'- [Home, English]({url("en")}): main page in English',
+         f'- [For developers]({url("en", "developers.html")}): how Kaspilo is built, with the architecture diagram',
+         f'- [For developers, Hebrew]({url("he", "developers.html")}): למפתחים',
          f'- [Accessibility statement]({url("en", "accessibility.html")}): Israeli Standard 5568 / WCAG 2.0 AA',
          f'- [Accessibility statement, Hebrew]({url("he", "accessibility.html")}): הצהרת נגישות',
          f'- [Privacy policy, terms and support]({PRIVACY}): the same page the App Store and Google Play listings link to',
@@ -638,6 +688,8 @@ files = {
   'en/index.html': home('en'),
   'accessibility.html': a11y_page('he'),
   'en/accessibility.html': a11y_page('en'),
+  'developers.html': dev_page('he'),
+  'en/developers.html': dev_page('en'),
   '404.html': not_found(),
   'sitemap.xml': sitemap(),
   'robots.txt': robots(),

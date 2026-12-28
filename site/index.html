@@ -58,7 +58,7 @@
 <nav aria-label="ניווט ראשי">
   <a class="brand" href="#top" aria-label="כספילו, לדף הבית"><img class="brand-logo logo-day" src="assets/logo-day.webp" alt="כספילו" width="134" height="38"><img class="brand-logo logo-night" src="assets/logo-night.webp" alt="כספילו" width="134" height="38"></a>
   <div class="navlinks" id="navlinks">
-    <a href="#how">ארנקים</a><a href="#stats">סטטיסטיקה</a><a href="#notify">התראות</a><a href="#save">חיסכון</a><a href="#faq">שאלות</a><a href="#dev">למפתחים</a>
+    <a href="#how">ארנקים</a><a href="#stats">סטטיסטיקה</a><a href="#notify">התראות</a><a href="#save">חיסכון</a><a href="#faq">שאלות</a>
     <div class="socials soc-menu"><a class="soc ig" href="https://www.instagram.com/kaspilo_" target="_blank" rel="noopener" aria-label="Instagram (נפתח בחלון חדש)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><span class="lbl">Instagram</span></a><a class="soc li" href="https://www.linkedin.com/in/yonatan-hershko-022718255" target="_blank" rel="noopener" aria-label="LinkedIn (נפתח בחלון חדש)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg><span class="lbl">LinkedIn</span></a></div>
   </div>
   <div class="navend">
@@ -186,28 +186,6 @@
     </svg>
   </div>
 </div>
-
-<section id="dev">
-  <div class="card">
-    <h2 class="reveal">מה יש <em>בתוך הארנק</em>?</h2>
-    <p class="lead reveal">מונורפו אחד: אפליקציית Expo, דשבורד ב-Next.js ו-Supabase בצד השרת. כל שינוי עובר בדיקות ובנייה ב-GitHub Actions. סכומים נשמרים כמספרים שלמים באגורות, כך ששום שקל לא מתעגל.</p>
-    <ul class="chips reveal"><li>TypeScript</li><li>Expo</li><li>Next.js 16</li><li>Supabase</li><li>Firebase</li><li>Xcode</li><li>GitHub Actions</li></ul>
-  </div>
-</section>
-
-<section class="panel" aria-labelledby="arch-title">
-  <div class="arch reveal">
-    <h2 id="arch-title">איך הכול <em>מתחבר</em>.</h2>
-    <p class="lead" style="margin:0">האפליקציה והדשבורד מדברים עם אותו Supabase. ההרשאות נאכפות במסד הנתונים עצמו, לא בקוד הלקוח.</p>
-    <img src="assets/architecture.svg" alt="תרשים הארכיטקטורה של כספילו: אפליקציית Expo ודשבורד Next.js מתחברים לאותו Supabase (התחברות, Edge Functions, API, משימות יומיות ו-PostgreSQL עם RLS). מנויים דרך RevenueCat, התראות פוש דרך Expo Push ל-APNs ול-Firebase, ובנייה ופריסה דרך GitHub Actions ו-EAS" width="1280" height="884" loading="lazy" decoding="async">
-    <div class="facts">
-      <div><h3>אבטחה ברמת השורה</h3><p>מדיניות RLS על כל טבלה: אף אחד לא קורא מידע שלא שלו. טבלאות הכסף בודקות גם שיש מנוי פעיל.</p></div>
-      <div><h3>משימות מתוזמנות</h3><p>pg_cron רץ כל יום: מנויים שפגו נסגרים, תזכורות חידוש יוצאות כפוש, והאנליטיקה מתעדכנת.</p></div>
-      <div><h3>CI/CD</h3><p>GitHub Actions בודק כל שינוי, ו-EAS בונה את האפליקציה ל-App Store ול-Google Play.</p></div>
-    </div>
-  </div>
-</section>
-
 <section class="center top" id="download">
   <div class="card">
     <h2 class="reveal">הכסף שלך, <em>סוף סוף ברור</em>.</h2>
@@ -221,6 +199,7 @@
   <p>© 2026 כספילו</p>
   <a href="https://wakeful-wolverine-75e.notion.site/Kaspilo-Privacy-Support-41e9ad375d4f803cb775eb220c31cdde" target="_blank" rel="noopener">פרטיות, תנאי שימוש ותמיכה<span class="sr-only"> (נפתח בחלון חדש)</span></a>
   <a href="accessibility.html">הצהרת נגישות</a>
+  <a href="developers.html">למפתחים</a>
 </footer>
 <div class="a11y">
   <button class="a11y-btn" type="button" aria-expanded="false" aria-controls="a11y-panel" aria-label="תפריט נגישות" title="תפריט נגישות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8" fill="currentColor" stroke="none"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5M12 14.5l-3 6M12 14.5l3 6"/></svg></button>

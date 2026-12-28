@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>למפתחים · איך כספילו בנויה</title>
+<meta name="description" content="איך כספילו בנויה: אפליקציית Expo, דשבורד Next.js ו-Supabase, עם הרשאות RLS במסד הנתונים, GitHub Actions ו-EAS.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://kaspilo.com/developers.html">
+<link rel="alternate" hreflang="he" href="https://kaspilo.com/developers.html">
+<link rel="alternate" hreflang="en" href="https://kaspilo.com/en/developers.html">
+<link rel="alternate" hreflang="x-default" href="https://kaspilo.com/developers.html">
+<meta name="theme-color" content="#F5F1E8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="כספילו">
+<meta property="og:title" content="למפתחים · איך כספילו בנויה">
+<meta property="og:description" content="איך כספילו בנויה: אפליקציית Expo, דשבורד Next.js ו-Supabase, עם הרשאות RLS במסד הנתונים, GitHub Actions ו-EAS.">
+<meta property="og:url" content="https://kaspilo.com/developers.html">
+<meta property="og:image" content="https://kaspilo.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="למפתחים · איך כספילו בנויה">
+<meta property="og:locale" content="he_IL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="למפתחים · איך כספילו בנויה">
+<meta name="twitter:description" content="איך כספילו בנויה: אפליקציית Expo, דשבורד Next.js ו-Supabase, עם הרשאות RLS במסד הנתונים, GitHub Actions ו-EAS.">
+<meta name="twitter:image" content="https://kaspilo.com/assets/og-image.jpg">
+<meta name="twitter:image:alt" content="למפתחים · איך כספילו בנויה">
+<meta name="apple-itunes-app" content="app-id=6837977498">
+<link rel="icon" href="assets/logo.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>(function(){var d=document.documentElement;try{var t=localStorage.getItem('kp-theme');d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var a=JSON.parse(localStorage.getItem('kp-a11y')||'{}');for(var k in a)if(a[k])d.classList.add('kp-'+k);var s=localStorage.getItem('kp-lang');if(s==='en'){location.replace('en/'+'developers.html'+location.hash);return}if(s||/bot|crawl|spider|slurp|facebookexternalhit|whatsapp|lighthouse|headless/i.test(navigator.userAgent))return;var L=(navigator.languages||[navigator.language||'']).join(',').toLowerCase(),tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}if(!/(^|,)(he|iw)/.test(L)&&!/Jerusalem|Tel_Aviv/.test(tz))location.replace('en/'+'developers.html'+location.hash);}catch(e){d.dataset.theme=d.dataset.theme||'light'}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b3d0606e-a835-4f2b-be89-c178841551d6" data-domains="kaspilo.com,www.kaspilo.com"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://kaspilo.com/developers.html#page", "url": "https://kaspilo.com/developers.html", "name": "למפתחים · איך כספילו בנויה", "description": "איך כספילו בנויה: אפליקציית Expo, דשבורד Next.js ו-Supabase, עם הרשאות RLS במסד הנתונים, GitHub Actions ו-EAS.", "inLanguage": "he", "dateModified": "2026-12-28", "isPartOf": {"@id": "https://kaspilo.com/#site"}, "about": {"@id": "https://kaspilo.com/#app"}, "author": {"@id": "https://kaspilo.com/#founder"}}</script>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body id="top" class="devpage">
+<a class="skip" href="#main">דילוג לתוכן</a>
+<div class="backdrop" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="tip" aria-hidden="true"></div>
+
+<nav aria-label="ניווט ראשי">
+  <a class="brand" href="./" aria-label="כספילו, לדף הבית"><img class="brand-logo logo-day" src="assets/logo-day.webp" alt="כספילו" width="134" height="38"><img class="brand-logo logo-night" src="assets/logo-night.webp" alt="כספילו" width="134" height="38"></a>
+  <div class="navend">
+    <div class="socials"><a class="soc ig" href="https://www.instagram.com/kaspilo_" target="_blank" rel="noopener" aria-label="Instagram (נפתח בחלון חדש)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg><span class="lbl">Instagram</span></a><a class="soc li" href="https://www.linkedin.com/in/yonatan-hershko-022718255" target="_blank" rel="noopener" aria-label="LinkedIn (נפתח בחלון חדש)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg><span class="lbl">LinkedIn</span></a></div>
+    <a class="iconbtn lang" href="en/developers.html" hreflang="en" lang="en" data-lang="en" aria-label="EN · English">EN</a>
+    <button class="iconbtn theme" type="button" aria-pressed="false" data-label-dark="מעבר למצב לילה" data-label-light="מעבר למצב יום" aria-label="מעבר למצב לילה"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+    
+    
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+<section>
+  <div class="card">
+    <h1 class="reveal">מה יש <em>בתוך הארנק</em>?</h1>
+    <p class="lead reveal">מונורפו אחד: אפליקציית Expo, דשבורד ב-Next.js ו-Supabase בצד השרת. כל שינוי עובר בדיקות ובנייה ב-GitHub Actions. סכומים נשמרים כמספרים שלמים באגורות, כך ששום שקל לא מתעגל.</p>
+    <ul class="chips reveal"><li>TypeScript</li><li>Expo</li><li>Next.js 16</li><li>Supabase</li><li>Firebase</li><li>Xcode</li><li>GitHub Actions</li></ul>
+    <p class="reveal"><a class="back" href="./">חזרה לדף הבית</a></p>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="arch-title">
+  <div class="arch reveal">
+    <h2 id="arch-title">איך הכול <em>מתחבר</em>.</h2>
+    <p class="lead" style="margin:0">האפליקציה והדשבורד מדברים עם אותו Supabase. ההרשאות נאכפות במסד הנתונים עצמו, לא בקוד הלקוח.</p>
+    <img src="assets/architecture.svg" alt="תרשים הארכיטקטורה של כספילו: אפליקציית Expo ודשבורד Next.js מתחברים לאותו Supabase (התחברות, Edge Functions, API, משימות יומיות ו-PostgreSQL עם RLS). מנויים דרך RevenueCat, התראות פוש דרך Expo Push ל-APNs ול-Firebase, ובנייה ופריסה דרך GitHub Actions ו-EAS" width="1280" height="884" loading="lazy" decoding="async">
+    <div class="facts">
+      <div><h3>אבטחה ברמת השורה</h3><p>מדיניות RLS על כל טבלה: אף אחד לא קורא מידע שלא שלו. טבלאות הכסף בודקות גם שיש מנוי פעיל.</p></div>
+      <div><h3>משימות מתוזמנות</h3><p>pg_cron רץ כל יום: מנויים שפגו נסגרים, תזכורות חידוש יוצאות כפוש, והאנליטיקה מתעדכנת.</p></div>
+      <div><h3>CI/CD</h3><p>GitHub Actions בודק כל שינוי, ו-EAS בונה את האפליקציה ל-App Store ול-Google Play.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>© 2026 כספילו</p>
+  <a href="https://wakeful-wolverine-75e.notion.site/Kaspilo-Privacy-Support-41e9ad375d4f803cb775eb220c31cdde" target="_blank" rel="noopener">פרטיות, תנאי שימוש ותמיכה<span class="sr-only"> (נפתח בחלון חדש)</span></a>
+  <a href="accessibility.html">הצהרת נגישות</a>
+  <a href="developers.html">למפתחים</a>
+</footer>
+<div class="a11y">
+  <button class="a11y-btn" type="button" aria-expanded="false" aria-controls="a11y-panel" aria-label="תפריט נגישות" title="תפריט נגישות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8" fill="currentColor" stroke="none"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5M12 14.5l-3 6M12 14.5l3 6"/></svg></button>
+  <div class="a11y-panel" id="a11y-panel" role="group" aria-label="נגישות" hidden>
+    <b>נגישות</b>
+    <button type="button" data-a11y="text" aria-pressed="false"><i aria-hidden="true"></i>הגדלת טקסט</button>
+    <button type="button" data-a11y="contrast" aria-pressed="false"><i aria-hidden="true"></i>ניגודיות גבוהה</button>
+    <button type="button" data-a11y="calm" aria-pressed="false"><i aria-hidden="true"></i>עצירת אנימציות</button>
+    <button type="button" data-a11y="links" aria-pressed="false"><i aria-hidden="true"></i>הדגשת קישורים</button>
+    <div class="a11y-foot"><button type="button" data-a11y="reset">איפוס</button><a href="accessibility.html">הצהרת נגישות</a></div>
+  </div>
+</div>
+
+<script type="module" src="js/ui.js"></script>
+<script type="module" src="js/dev.js"></script>
+</body>
+</html>

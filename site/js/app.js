@@ -18,7 +18,6 @@ const TEXT = {
     found: 'זיהינו רכישה חדשה', logged: 'נרשם בקטגוריית אוכל', line: 'מכולת · ₪84.90 · Apple Pay', add: 'הוספה לאוכל', later: 'לא עכשיו',
     cats: ['אוכל', 'בית', 'קניות', 'תחבורה', 'בילויים', 'קפה'],
     chips: ['קפה', 'סופר', 'חניה'], pending: 'ממתין',
-    dev: [['אפליקציה', 'Expo · React Native · TypeScript'], ['שרת ונתונים', 'Supabase · Postgres · RLS'], ['התראות', 'Firebase Cloud Messaging'], ['בנייה ל-iOS', 'Xcode · App Store'], ['CI/CD', 'GitHub Actions: בדיקות ובנייה']],
     month: 'החודש', notif: 'התראה חכמה', undo: 'נרשם. לחצו שוב כדי לבטל', log: 'לחצו כדי לרשום את ההוצאה',
     synced: 'מסונכרן', offline: 'אין חיבור', allUp: 'כל הפעולות עלו לשרת', queued: (n) => `${n} פעולות ממתינות בתור`,
     wallet: 'הארנק של כספילו', open: 'גללו כדי לפתוח', spin: 'לחצו כדי לסובב',
@@ -29,7 +28,6 @@ const TEXT = {
     found: 'New purchase detected', logged: 'Logged under Food', line: 'Grocery · ₪84.90 · Apple Pay', add: 'Add to Food', later: 'Not now',
     cats: ['Food', 'Home', 'Shopping', 'Transport', 'Going out', 'Coffee'],
     chips: ['Coffee', 'Groceries', 'Parking'], pending: 'Pending',
-    dev: [['App', 'Expo · React Native · TypeScript'], ['Backend & data', 'Supabase · Postgres · RLS'], ['Notifications', 'Firebase Cloud Messaging'], ['iOS builds', 'Xcode · App Store'], ['CI/CD', 'GitHub Actions: tests and builds']],
     month: 'this month', notif: 'Smart notification', undo: 'Logged. Click again to undo', log: 'Click to log the expense',
     synced: 'Synced', offline: 'No connection', allUp: 'Every action reached the server', queued: (n) => `${n} actions waiting in the queue`,
     wallet: 'The Kaspilo wallet', open: 'Scroll to open', spin: 'Click to spin',
@@ -116,8 +114,8 @@ function pot() {
 const pots = [pot(), pot()];
 const mirror = (list) => list.map((k) => ({ ...k, x: k.x * MX, ...(k.ry !== undefined && { ry: k.ry * MX }), ...(k.sx !== undefined && { sx: k.sx * MX }) }));
 const POTS = [
-  mirror([{ p: 0, x: -3.2, z: 0.9, s: 0.78 }, { p: 1.15, x: -3.2, z: 0.9, s: 0.78 }, { p: 1.4, x: -3.2, z: 0.9, s: 0 }, { p: 9.5, x: -3.1, z: 0.9, s: 0 }, { p: 9.9, x: -3.1, z: 0.9, s: 0.78 }]),
-  mirror([{ p: 0, x: 3.0, z: -0.7, s: 0.6 }, { p: 1.15, x: 3.0, z: -0.7, s: 0.6 }, { p: 1.4, x: 3.0, z: -0.7, s: 0 }, { p: 9.5, x: 3.1, z: -0.6, s: 0 }, { p: 9.9, x: 3.1, z: -0.6, s: 0.6 }]),
+  mirror([{ p: 0, x: -3.2, z: 0.9, s: 0.78 }, { p: 1.15, x: -3.2, z: 0.9, s: 0.78 }, { p: 1.4, x: -3.2, z: 0.9, s: 0 }, { p: 7.5, x: -3.1, z: 0.9, s: 0 }, { p: 7.9, x: -3.1, z: 0.9, s: 0.78 }]),
+  mirror([{ p: 0, x: 3.0, z: -0.7, s: 0.6 }, { p: 1.15, x: 3.0, z: -0.7, s: 0.6 }, { p: 1.4, x: 3.0, z: -0.7, s: 0 }, { p: 7.5, x: 3.1, z: -0.6, s: 0 }, { p: 7.9, x: 3.1, z: -0.6, s: 0.6 }]),
 ];
 
 /* ---------- savings: a coin tower that climbs toward the goal flag ---------- */
@@ -243,20 +241,6 @@ const chips = [[TEXT.chips[0], '₪14'], [TEXT.chips[1], '₪84.90'], [TEXT.chip
   return g;
 });
 
-/* ---------- developer labels around the wallet ---------- */
-const labels = new THREE.Group(); scene.add(labels);
-const devLabels = TEXT.dev.map(([title, sub], i) => {
-  const s = textSprite(null, { w: 720, h: 190, scale: 0.8 });
-  const draw = () => s.userData.draw((g, w, h) => {
-    rr(g, 6, 6, w - 12, h - 12, 46, ink.card);
-    txt(g, '700 50px Rubik', ink.ink, 'center'); g.fillText(title, w / 2, 86);
-    txt(g, '400 38px Rubik', ink.sub, 'center'); g.fillText(sub, w / 2, 146);
-  });
-  draw(); redraws.push(draw);
-  const [x, y] = [[-0.9, 5.4], [-4.4, 3.5], [-4.9, 1.6], [-4.9, -0.3], [-4.4, -2.2]][i];
-  s.position.set(x * MX, y, 0.5); labels.add(s); return s;
-});
-
 /* ---------- day / night ---------- */
 function applyTheme(dark) {
   ink = INK[dark ? 'dark' : 'light'];
@@ -274,7 +258,7 @@ applyTheme(document.documentElement.dataset.theme === 'dark');
 addEventListener('kp-theme', (e) => applyTheme(e.detail.dark));
 
 /* ---------- choreography ---------- */
-// sections: 0 hero · 1 cards · 2 coins burst · 3 stats · 4 notification · 5 savings · 6 offline · 7 FAQ · 8 dev · 9 architecture · 10 download
+// sections: 0 hero · 1 cards · 2 coins burst · 3 stats · 4 notification · 5 savings · 6 offline · 7 FAQ · 8 download
 const KF = mirror([ // p = section index
   { p: 0, x: 0, y: -0.4, z: 0, s: 1, rx: 0.14, ry: -0.5, sx: -0.17, sy: 0 },
   { p: 1, x: 0, y: -0.75, z: 0, s: 0.92, rx: 0.06, ry: 0.22, sx: -0.17, sy: -0.02 },
@@ -284,9 +268,7 @@ const KF = mirror([ // p = section index
   { p: 5, x: -1.6, y: -0.55, z: 0, s: 0.88, rx: 0.12, ry: 0.3, sx: -0.17, sy: 0 },
   { p: 6, x: -1.6, y: -0.4, z: 0, s: 0.88, rx: 0.12, ry: 0.35, sx: -0.15, sy: 0 },
   { p: 7, x: 0, y: -0.9, z: -3, s: 0.7, rx: 0.12, ry: -0.2, sx: 0, sy: 0 },
-  { p: 8, x: 0.6, y: -0.9, z: -1.5, s: 0.74, rx: 0.12, ry: -0.5, sx: -0.15, sy: 0 },
-  { p: 9, x: 0.6, y: -0.9, z: -1.5, s: 0.74, rx: 0.12, ry: -0.5, sx: -0.15, sy: 0 },
-  { p: 10, x: 0, y: -0.75, z: 0, s: 0.8, rx: 0.12, ry: -0.35, sx: 0, sy: -0.12 },
+  { p: 8, x: 0, y: -0.75, z: 0, s: 0.8, rx: 0.12, ry: -0.35, sx: 0, sy: -0.12 },
 ]);
 
 const tmp = new THREE.Vector3(), tgt = new THREE.Vector3(), c1 = new THREE.Vector3(), mouthW = new THREE.Vector3();
@@ -322,18 +304,10 @@ loop((t0, dt, s) => {
   W.rotation.set(k.rx - s.my * 0.2, k.ry + s.mx * 0.4, Math.sin(t * 0.7) * 0.025);
   wSpin = Math.max(0, wSpin - dt * 1.1);
   spin.rotation.y = wSpin > 0 ? easeInOut(1 - wSpin) * Math.PI * 2 : 0;
-  const open = Math.max(
-    easeInOut(seg(p, 0.4, 1.08)) * (1 - easeInOut(seg(p, 2.55, 2.95))),
-    easeInOut(seg(p, 7.5, 8.0)) * (1 - easeInOut(seg(p, 8.9, 9.4))),
-  );
+  const open = easeInOut(seg(p, 0.4, 1.08)) * (1 - easeInOut(seg(p, 2.55, 2.95)));
   wallet.update(open, t, wHover * (1 - open) + Math.sin(Math.PI * seg(ti, 1.35, 2.1)) * 1.6);
   W.updateMatrixWorld();
   mouthW.copy(wallet.mouth); wallet.group.localToWorld(mouthW);
-
-  /* dev labels */
-  labels.position.copy(W.position); labels.scale.setScalar(k.s);
-  const devOn = 1 - seg(p, 8.6, 8.85);
-  devLabels.forEach((l, i) => { l.material.opacity = seg(p, 7.55 + i * 0.08, 7.8 + i * 0.08) * devOn; l.visible = l.material.opacity > 0.01; });
 
   /* pots */
   pots.forEach((pt, i) => {

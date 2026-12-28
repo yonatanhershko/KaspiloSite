@@ -1,5 +1,23 @@
 // Page UI that works without the 3D scene: theme, language, menu, store links, reveals, loader.
 
+/* ---------- a screen height that holds still ---------- */
+// In-app browsers (Instagram, Facebook...) resize the page when their toolbar shows or hides.
+// Sections sized in vh then change height above the reader, who gets thrown down the page.
+// So on touch screens --screen (100vh, frozen) follows only a new width (rotation) or a big jump in height.
+const probe = document.createElement('div');
+probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100vh;visibility:hidden;pointer-events:none';
+document.body.append(probe);
+const touch = matchMedia('(pointer: coarse)');
+let screenW = 0, screenH = 0;
+const holdScreen = () => {
+  const w = innerWidth, h = probe.offsetHeight;
+  if (touch.matches && w === screenW && Math.abs(h - screenH) < screenH * 0.25) return;
+  screenW = w; screenH = h;
+  document.documentElement.style.setProperty('--screen', `${h}px`);
+};
+holdScreen();
+addEventListener('resize', holdScreen);
+
 /* ---------- store links ---------- */
 // App Store / Google Play pages. The nav "Download" button goes straight to a store:
 // Apple devices (iPhone, iPad, Mac) -> App Store, everything else (Android, Windows, Linux) -> Google Play.

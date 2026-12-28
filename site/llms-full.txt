@@ -15,7 +15,7 @@
 - Contact: mykaspilo@gmail.com
 - Privacy policy, terms and support: https://wakeful-wolverine-75e.notion.site/Kaspilo-Privacy-Support-41e9ad375d4f803cb775eb220c31cdde
 - Instagram: https://www.instagram.com/kaspilo_
-- Last updated: 2026-12-25
+- Last updated: 2026-12-28
 
 ## Features
 - Log expenses and income in a second
@@ -30,12 +30,12 @@
 - No bank account connection
 
 ## Pages
-- [Home, Hebrew](https://yonatanhershko.github.io/KaspiloSite/): main page in Hebrew
-- [Home, English](https://yonatanhershko.github.io/KaspiloSite/en/): main page in English
-- [Accessibility statement](https://yonatanhershko.github.io/KaspiloSite/en/accessibility.html): Israeli Standard 5568 / WCAG 2.0 AA
-- [Accessibility statement, Hebrew](https://yonatanhershko.github.io/KaspiloSite/accessibility.html): הצהרת נגישות
+- [Home, Hebrew](https://kaspilo.com/): main page in Hebrew
+- [Home, English](https://kaspilo.com/en/): main page in English
+- [Accessibility statement](https://kaspilo.com/en/accessibility.html): Israeli Standard 5568 / WCAG 2.0 AA
+- [Accessibility statement, Hebrew](https://kaspilo.com/accessibility.html): הצהרת נגישות
 - [Privacy policy, terms and support](https://wakeful-wolverine-75e.notion.site/Kaspilo-Privacy-Support-41e9ad375d4f803cb775eb220c31cdde): the same page the App Store and Google Play listings link to
-- [Full text for AI](https://yonatanhershko.github.io/KaspiloSite/llms-full.txt): every FAQ answer in English and Hebrew
+- [Full text for AI](https://kaspilo.com/llms-full.txt): every FAQ answer in English and Hebrew
 
 ## FAQ (English)
 

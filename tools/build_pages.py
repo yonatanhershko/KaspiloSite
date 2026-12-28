@@ -9,9 +9,8 @@ import re
 from datetime import date
 from pathlib import Path
 
-# GitHub Pages address: project site of the repo yonatanhershko/KaspiloSite.
-# Same as the Pages URL GitHub reports. Keep the trailing slash. For a custom domain: 'https://kaspilo.app/'.
-BASE = 'https://yonatanhershko.github.io/KaspiloSite/'
+# Custom domain on GitHub Pages (repo yonatanhershko/KaspiloSite). Keep the trailing slash.
+BASE = 'https://kaspilo.com/'
 BASE_PATH = '/' + BASE.split('/', 3)[3]  # '/' for a user site, '/repo/' for a project site
 UPDATED = date.today().isoformat()  # build date: sitemap lastmod and schema dateModified
 
@@ -19,7 +18,7 @@ OUT = Path(__file__).resolve().parent.parent / 'site'
 IG = 'https://www.instagram.com/kaspilo_'
 LI = 'https://www.linkedin.com/in/yonatan-hershko-022718255'
 # Umami: cookieless visit counts (country, device, referrer). Only counts on the live domain.
-UMAMI = '<script defer src="https://cloud.umami.is/script.js" data-website-id="b3d0606e-a835-4f2b-be89-c178841551d6" data-domains="yonatanhershko.github.io"></script>'
+UMAMI = '<script defer src="https://cloud.umami.is/script.js" data-website-id="b3d0606e-a835-4f2b-be89-c178841551d6" data-domains="kaspilo.com,www.kaspilo.com"></script>'
 STORE_IOS = 'https://apps.apple.com/app/id6837977498'
 IOS_ID = '6837977498'
 STORE_ANDROID = 'https://play.google.com/store/apps/details?id=com.kaspilo.app'

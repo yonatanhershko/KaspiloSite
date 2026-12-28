@@ -1,31 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://yonatanhershko.github.io/KaspiloSite/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <xhtml:link rel="alternate" hreflang="he" href="https://yonatanhershko.github.io/KaspiloSite/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://yonatanhershko.github.io/KaspiloSite/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yonatanhershko.github.io/KaspiloSite/"/>
+    <loc>https://kaspilo.com/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://kaspilo.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kaspilo.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kaspilo.com/"/>
   </url>
   <url>
-    <loc>https://yonatanhershko.github.io/KaspiloSite/en/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <xhtml:link rel="alternate" hreflang="he" href="https://yonatanhershko.github.io/KaspiloSite/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://yonatanhershko.github.io/KaspiloSite/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yonatanhershko.github.io/KaspiloSite/"/>
+    <loc>https://kaspilo.com/en/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://kaspilo.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kaspilo.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kaspilo.com/"/>
   </url>
   <url>
-    <loc>https://yonatanhershko.github.io/KaspiloSite/accessibility.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <xhtml:link rel="alternate" hreflang="he" href="https://yonatanhershko.github.io/KaspiloSite/accessibility.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://yonatanhershko.github.io/KaspiloSite/en/accessibility.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yonatanhershko.github.io/KaspiloSite/accessibility.html"/>
+    <loc>https://kaspilo.com/accessibility.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://kaspilo.com/accessibility.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kaspilo.com/en/accessibility.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kaspilo.com/accessibility.html"/>
   </url>
   <url>
-    <loc>https://yonatanhershko.github.io/KaspiloSite/en/accessibility.html</loc>
-    <lastmod>2026-12-25</lastmod>
-    <xhtml:link rel="alternate" hreflang="he" href="https://yonatanhershko.github.io/KaspiloSite/accessibility.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://yonatanhershko.github.io/KaspiloSite/en/accessibility.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://yonatanhershko.github.io/KaspiloSite/accessibility.html"/>
+    <loc>https://kaspilo.com/en/accessibility.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="he" href="https://kaspilo.com/accessibility.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kaspilo.com/en/accessibility.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kaspilo.com/accessibility.html"/>
   </url>
 </urlset>

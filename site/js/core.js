@@ -52,7 +52,9 @@ export async function setup({ fov = 35, shadowSize = 12 } = {}) {
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
-  const camera = new THREE.PerspectiveCamera(fov, innerWidth / innerHeight, 0.1, 200);
+  // drawn at the canvas's own (frozen) height, so a toolbar sliding in doesn't rescale the scene
+  let H = canvas.clientHeight || innerHeight;
+  const camera = new THREE.PerspectiveCamera(fov, innerWidth / H, 0.1, 200);
 
   const hemi = new THREE.HemisphereLight(0xffffff, 0xe6dcc4, 1.15);
   scene.add(hemi);
@@ -73,14 +75,15 @@ export async function setup({ fov = 35, shadowSize = 12 } = {}) {
   // view offset: sx < 0 pushes the scene to the left (text sits on the right in Hebrew)
   const view = { sx: 0, sy: 0 };
   function applyView() {
-    const w = innerWidth, h = innerHeight;
+    const w = innerWidth, h = H;
     const mobile = w < 800;
     const sx = mobile ? 0 : view.sx, sy = mobile ? view.sy + 0.12 : view.sy;
     camera.setViewOffset(w, h, -sx * w, sy * h, w, h);
   }
   function resize() {
-    renderer.setSize(innerWidth, innerHeight, false);
-    camera.aspect = innerWidth / innerHeight;
+    H = canvas.clientHeight || innerHeight;
+    renderer.setSize(innerWidth, H, false);
+    camera.aspect = innerWidth / H;
     applyView();
     camera.updateProjectionMatrix();
   }
@@ -90,7 +93,7 @@ export async function setup({ fov = 35, shadowSize = 12 } = {}) {
   const state = { p: 0, target: 0, mx: 0, my: 0, tmx: 0, tmy: 0, cx: 0, cy: 0, ndc: new THREE.Vector2(-9, -9), clicked: false };
   addEventListener('pointermove', (e) => {
     state.tmx = (e.clientX / innerWidth) * 2 - 1;
-    state.tmy = -((e.clientY / innerHeight) * 2 - 1);
+    state.tmy = -((e.clientY / H) * 2 - 1);
     state.cx = e.clientX; state.cy = e.clientY;
     state.ndc.set(state.tmx, state.tmy);
   });

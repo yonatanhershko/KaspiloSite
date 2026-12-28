@@ -8,11 +8,9 @@ const MX = RTL ? 1 : -1; // English mirrors the stage: text on the left, scene o
 const TEXT = {
   he: {
     cards: ['עסק', 'אישי', 'משפחה'], wallet: 'הארנק של כספילו', spin: 'לחצו כדי לסובב',
-    dev: [['אפליקציה', 'Expo · React Native · TypeScript'], ['שרת ונתונים', 'Supabase · Postgres · RLS'], ['התראות', 'Firebase Cloud Messaging'], ['בנייה ל-iOS', 'Xcode · App Store'], ['CI/CD', 'GitHub Actions: בדיקות ובנייה']],
   },
   en: {
     cards: ['Business', 'Personal', 'Family'], wallet: 'The Kaspilo wallet', spin: 'Click to spin',
-    dev: [['App', 'Expo · React Native · TypeScript'], ['Backend & data', 'Supabase · Postgres · RLS'], ['Notifications', 'Firebase Cloud Messaging'], ['iOS builds', 'Xcode · App Store'], ['CI/CD', 'GitHub Actions: tests and builds']],
   },
 }[RTL ? 'he' : 'en'];
 
@@ -46,7 +44,10 @@ wallet.group.traverse((o) => { if (o.isMesh) walletHits.push(o); });
 
 const redraws = [];
 const labels = new THREE.Group(); scene.add(labels);
-const devLabels = TEXT.dev.map(([title, sub], i) => {
+// same five entries as the bubbles phones get, so the copy lives in one place (the page)
+const STACK = [...document.querySelectorAll('.stack li')].map((li) => [li.querySelector('b').textContent, li.querySelector('span').textContent]);
+const phone = matchMedia('(max-width: 800px)'); // there the sprites are too small to read: HTML bubbles replace them
+const devLabels = STACK.map(([title, sub], i) => {
   const s = textSprite(null, { w: 720, h: 190, scale: 0.8 });
   const draw = () => s.userData.draw((g, w, h) => {
     g.beginPath(); g.roundRect(6, 6, w - 12, h - 12, 46); g.fillStyle = ink.card; g.fill();
@@ -74,27 +75,45 @@ function applyTheme(dark) {
 applyTheme(document.documentElement.dataset.theme === 'dark');
 addEventListener('kp-theme', (e) => applyTheme(e.detail.dark));
 
+// phones: how far each HTML bubble travels as the page scrolls: [x px, y px, tilt deg]
+const bubbles = [...document.querySelectorAll('.stack li')];
+const DRIFT = [[0, -26, 0], [9, -54, 4], [-9, -34, -4], [8, -86, -3], [-8, -68, 3]];
+let move = 0;
+
 let wHover = 0, wSpin = 0;
 loop((t0, dt, s) => {
   // less motion (system setting or the accessibility menu): no intro, no floating
   const still = reduce || document.documentElement.classList.contains('kp-calm');
   const t = still ? 50 : t0;
   const down = seg(scrollY / innerHeight, 0.25, 0.6); // labels leave as the diagram scrolls in
-  view.sx = -0.15 * MX; view.sy = innerWidth < 800 ? 0.08 : 0;
+  view.sx = -0.15 * MX; view.sy = innerWidth < 800 ? 0.055 : 0;
   camera.position.set(s.mx * 0.6, 1.2 + s.my * 0.4, 15 * Math.max(1, 1.25 / camera.aspect));
   camera.lookAt(0, 0.3, 0);
 
-  W.position.set(0.6 * MX, -0.9 + Math.sin(t * 1.1) * 0.07, -1.5);
-  W.scale.setScalar(0.74 * (1 + wHover * 0.03) * Math.max(easeOutBack(seg(t, 0.1, 0.7)), 0.001));
+  const small = phone.matches, size = small ? 0.9 : 0.74; // phones: centred, the HTML bubbles sit around it
+  W.position.set(small ? 0 : 0.6 * MX, -0.9 + Math.sin(t * 1.1) * 0.07, -1.5);
+  W.scale.setScalar(size * (1 + wHover * 0.03) * Math.max(easeOutBack(seg(t, 0.1, 0.7)), 0.001));
   W.rotation.set(0.12 - s.my * 0.2, -0.5 * MX + s.mx * 0.4, Math.sin(t * 0.7) * 0.025);
   wSpin = Math.max(0, wSpin - dt * 1.1);
   spin.rotation.y = wSpin > 0 ? easeInOut(1 - wSpin) * Math.PI * 2 : 0;
   wallet.update(easeInOut(seg(t, 0.5, 1.3)), t, 0);
 
-  labels.position.copy(W.position); labels.scale.setScalar(0.74);
+  // on phones the text scrolls over the wallet: dim it so the words stay easy to read
+  renderer.domElement.style.opacity = small ? 1 - 0.8 * seg(scrollY / innerHeight, 0.05, 0.3) : 1;
+  labels.visible = !small;
+  // the bubbles leave sooner than the 3D labels: they scroll up into the top bar
+  document.querySelector('.stack').style.opacity = 1 - seg(scrollY / innerHeight, 0.07, 0.24);
+  const goal = small && !still ? seg(scrollY / innerHeight, 0, 0.45) : 0;
+  move += (goal - move) * (1 - Math.exp(-dt * 8));
+  bubbles.forEach((b, i) => {
+    const [x, y, r] = DRIFT[i];
+    b.style.translate = `${x * move}px ${y * move}px`; // not `transform`: the entrance animation owns that
+    b.style.rotate = `${r * move}deg`;
+  });
+  labels.position.copy(W.position); labels.scale.setScalar(size);
   devLabels.forEach((l, i) => { l.material.opacity = seg(t, 0.9 + i * 0.1, 1.2 + i * 0.1) * (1 - down); l.visible = l.material.opacity > 0.01; });
 
-  const onWallet = !overUI && !!pick(camera, s.ndc, walletHits);
+  const onWallet = !overUI && scrollY < 40 && !!pick(camera, s.ndc, walletHits);
   wHover += ((onWallet ? 1 : 0) - wHover) * (1 - Math.exp(-dt * 8));
   if (onWallet) {
     tip.show(`<b>${TEXT.wallet}</b><div class="row"><span>${TEXT.spin}</span></div>`);

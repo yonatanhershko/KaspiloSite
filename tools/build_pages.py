@@ -113,6 +113,7 @@ C = {
     ],
     back='חזרה לדף הבית',
     dev_title='למפתחים · איך כספילו בנויה',
+    stack=[('אפליקציה', 'Expo · React Native · TypeScript'), ('שרת ונתונים', 'Supabase · Postgres · RLS'), ('התראות', 'Firebase Cloud Messaging'), ('בנייה ופרסום', 'EAS · App Store · Google Play'), ('CI/CD', 'GitHub Actions: בדיקות ובנייה')],
     dev_desc='איך כספילו בנויה: אפליקציית Expo, דשבורד Next.js ו-Supabase, עם הרשאות RLS במסד הנתונים, GitHub Actions ו-EAS.',
   ),
   'en': dict(
@@ -190,6 +191,7 @@ C = {
     ],
     back='Back to the home page',
     dev_title='For developers · How Kaspilo is built',
+    stack=[('App', 'Expo · React Native · TypeScript'), ('Backend & data', 'Supabase · Postgres · RLS'), ('Notifications', 'Firebase Cloud Messaging'), ('Build & release', 'EAS · App Store · Google Play'), ('CI/CD', 'GitHub Actions: tests and builds')],
     dev_desc='How Kaspilo is built: an Expo app, a Next.js dashboard and Supabase, with RLS permissions in the database, GitHub Actions and EAS.',
   ),
 }
@@ -201,6 +203,8 @@ def url(lang, page=''):
 
 def head(L, lang, page, title, desc, redirect):
   pre = L['prefix']
+  # an old link ending in .html still opens: tidy the address bar to the clean one
+  tidy = "if(/\\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.slice(0,-5)+location.search+location.hash);" if page else ''
   alt = f'''<link rel="canonical" href="{url(lang, page)}">
 <link rel="alternate" hreflang="he" href="{url('he', page)}">
 <link rel="alternate" hreflang="en" href="{url('en', page)}">
@@ -242,7 +246,7 @@ def head(L, lang, page, title, desc, redirect):
 <link rel="icon" href="{pre}assets/logo.png" type="image/png">
 <link rel="apple-touch-icon" href="{pre}assets/apple-touch-icon.png">
 <link rel="manifest" href="{pre}manifest.webmanifest">
-<script>(function(){{var d=document.documentElement;try{{var t=localStorage.getItem('kp-theme');d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var a=JSON.parse(localStorage.getItem('kp-a11y')||'{{}}');for(var k in a)if(a[k])d.classList.add('kp-'+k);var s=localStorage.getItem('kp-lang');{lang_js}}}catch(e){{d.dataset.theme=d.dataset.theme||'light'}}}})();</script>
+<script>(function(){{{tidy}var d=document.documentElement;try{{var t=localStorage.getItem('kp-theme');d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var a=JSON.parse(localStorage.getItem('kp-a11y')||'{{}}');for(var k in a)if(a[k])d.classList.add('kp-'+k);var s=localStorage.getItem('kp-lang');{lang_js}}}catch(e){{d.dataset.theme=d.dataset.theme||'light'}}}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&amp;display=swap">
@@ -250,7 +254,7 @@ def head(L, lang, page, title, desc, redirect):
 {UMAMI}'''
 
 
-def nav(L, lang, home=False, page='accessibility.html'):
+def nav(L, lang, home=False, page='accessibility'):
   pre = L['prefix']
   links = ''.join(f'<a href="#{i}">{t}</a>' for i, t in L['nav']) if home else ''
   socials = (f'<a class="soc ig" href="{IG}" target="_blank" rel="noopener" aria-label="Instagram {L["new_tab"]}">{IG_SVG}<span class="lbl">Instagram</span></a>'
@@ -481,7 +485,7 @@ def a11y_menu(L):
     {opt('contrast', M['contrast'])}
     {opt('calm', M['calm'])}
     {opt('links', M['links'])}
-    <div class="a11y-foot"><button type="button" data-a11y="reset">{M['reset']}</button><a href="accessibility.html">{L['a11y_link']}</a></div>
+    <div class="a11y-foot"><button type="button" data-a11y="reset">{M['reset']}</button><a href="accessibility">{L['a11y_link']}</a></div>
   </div>
 </div>'''
 
@@ -490,8 +494,8 @@ def footer(L):
   return f'''<footer>
   <p>{L['footer']}</p>
   <a href="{PRIVACY}" target="_blank" rel="noopener">{L['privacy_link']}<span class="sr-only"> {L['new_tab']}</span></a>
-  <a href="accessibility.html">{L['a11y_link']}</a>
-  <a href="developers.html">{L['dev'][0]}</a>
+  <a href="accessibility">{L['a11y_link']}</a>
+  <a href="developers">{L['dev'][0]}</a>
 </footer>
 {a11y_menu(L)}'''
 
@@ -505,7 +509,7 @@ def a11y_page(lang):
     else:
       body.append(f'<{tag}>{val}</{tag}>')
   desc = L['a11y'][1][1]
-  return f'''{head(L, lang, 'accessibility.html', L['a11y_title'], desc, True)}
+  return f'''{head(L, lang, 'accessibility', L['a11y_title'], desc, True)}
 </head>
 <body id="top" class="doc">
 <a class="skip" href="#main">{L['skip']}</a>
@@ -525,14 +529,15 @@ def a11y_page(lang):
 def dev_page(lang):
   L = C[lang]
   pre = L['prefix']
-  here = url(lang, 'developers.html')
+  here = url(lang, 'developers')
   facts = '\n'.join(f'      <div><h3>{t}</h3><p>{d}</p></div>' for t, d in L['facts'])
   chips = ''.join(f'<li>{c}</li>' for c in ['TypeScript', 'Expo', 'Next.js 16', 'Supabase', 'Firebase', 'Xcode', 'GitHub Actions'])
+  stack = ''.join(f'<li><b>{t}</b><span dir="ltr">{d}</span></li>' if d.isascii() else f'<li><b>{t}</b><span>{d}</span></li>' for t, d in L['stack'])
   data = json.dumps({'@context': 'https://schema.org', '@type': 'WebPage', '@id': here + '#page', 'url': here,
                      'name': L['dev_title'], 'description': L['dev_desc'], 'inLanguage': lang, 'dateModified': UPDATED,
                      'isPartOf': {'@id': BASE + '#site'}, 'about': {'@id': BASE + '#app'},
                      'author': {'@id': BASE + '#founder'}}, ensure_ascii=False)
-  return f'''{head(L, lang, 'developers.html', L['dev_title'], L['dev_desc'], True)}
+  return f'''{head(L, lang, 'developers', L['dev_title'], L['dev_desc'], True)}
 <script type="importmap">
 {{ "imports": {{
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -548,7 +553,7 @@ def dev_page(lang):
 <canvas id="gl" aria-hidden="true"></canvas>
 <div id="tip" aria-hidden="true"></div>
 
-{nav(L, lang, page='developers.html')}
+{nav(L, lang, page='developers')}
 
 <main id="main" tabindex="-1">
 <section>
@@ -556,6 +561,7 @@ def dev_page(lang):
     <h1 class="reveal">{L['dev'][1]}</h1>
     <p class="lead reveal">{L['dev'][2]}</p>
     <ul class="chips reveal">{chips}</ul>
+    <ul class="stack">{stack}</ul>
     <p class="reveal"><a class="back" href="./">{L['back']}</a></p>
   </div>
 </section>
@@ -610,7 +616,7 @@ def not_found():
 
 def sitemap():
   rows = []
-  for page in ['', 'developers.html', 'accessibility.html']:
+  for page in ['', 'developers', 'accessibility']:
     for lang in ['he', 'en']:
       rows.append(f'''  <url>
     <loc>{url(lang, page)}</loc>
@@ -666,10 +672,10 @@ def llms(full=False):
          '## Pages',
          f'- [Home, Hebrew]({url("he")}): main page in Hebrew',
          f'- [Home, English]({url("en")}): main page in English',
-         f'- [For developers]({url("en", "developers.html")}): how Kaspilo is built, with the architecture diagram',
-         f'- [For developers, Hebrew]({url("he", "developers.html")}): למפתחים',
-         f'- [Accessibility statement]({url("en", "accessibility.html")}): Israeli Standard 5568 / WCAG 2.0 AA',
-         f'- [Accessibility statement, Hebrew]({url("he", "accessibility.html")}): הצהרת נגישות',
+         f'- [For developers]({url("en", "developers")}): how Kaspilo is built, with the architecture diagram',
+         f'- [For developers, Hebrew]({url("he", "developers")}): למפתחים',
+         f'- [Accessibility statement]({url("en", "accessibility")}): Israeli Standard 5568 / WCAG 2.0 AA',
+         f'- [Accessibility statement, Hebrew]({url("he", "accessibility")}): הצהרת נגישות',
          f'- [Privacy policy, terms and support]({PRIVACY}): the same page the App Store and Google Play listings link to',
          f'- [Full text for AI]({BASE}llms-full.txt): every FAQ answer in English and Hebrew', '']
   if full:

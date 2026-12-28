@@ -18,6 +18,8 @@ class H(http.server.SimpleHTTPRequestHandler):
             self.send_error(404); return None
         self.path = self.path[len(PREFIX):]
         rel = self.path.split('?')[0].split('#')[0].lstrip('/')
+        if rel and not (ROOT / rel).exists() and (ROOT / (rel + '.html')).is_file():  # /developers -> developers.html, as on GitHub Pages
+            self.path = '/' + rel + '.html'; return super().send_head()
         if rel and not (ROOT / rel).exists():
             body = (ROOT / '404.html').read_bytes()
             self.send_response(404); self.send_header('Content-Type', 'text/html; charset=utf-8')

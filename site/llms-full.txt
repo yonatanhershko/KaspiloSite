@@ -2,7 +2,7 @@
 
 > Kaspilo is a personal and family expense and budget app for iPhone and Android: log an expense in a second, see where your money goes with monthly insights, and save toward your goals. No bank account needed.
 
-קספילו (נכתב גם כספילו) היא אפליקציה לניהול הוצאות ותקציב אישי ומשפחתי, לאייפון ולאנדרואיד: רושמים הוצאה בשנייה, רואים לאן הכסף הולך בסטטיסטיקה חודשית, וחוסכים ליעדים. בלי לחבר חשבון בנק.
+קספילו היא אפליקציה לניהול הוצאות ותקציב אישי ומשפחתי, לאייפון ולאנדרואיד: רושמים הוצאה בשנייה, רואים לאן הכסף הולך בסטטיסטיקה חודשית, וחוסכים ליעדים. בלי לחבר חשבון בנק.
 
 ## Key facts
 - Made by: Yonatan Hershko, software developer, Israel (https://www.linkedin.com/in/yonatan-hershko-022718255)
@@ -123,9 +123,6 @@ Kaspilo was built in Israel by Yonatan Hershko, a software developer who made th
 
 ### איך מתחילים?
 מורידים את קספילו מ-App Store או מ-Google Play, פותחים ארנק ראשון ורושמים הוצאה ראשונה. כל התהליך לוקח פחות מדקה, ו-14 הימים הראשונים בחינם.
-
-### קספילו או כספילו, איך כותבים?
-השם הרשמי בעברית הוא קספילו, ובאנגלית Kaspilo. יש מי שכותבים כספילו, וזו אותה אפליקציה בדיוק.
 
 ### מי עומד מאחורי קספילו?
 קספילו פותחה בישראל על ידי יונתן הרשקו, מפתח תוכנה שבנה את האפליקציה, את השרת ואת האתר. אפשר לפנות אלינו בכתובת mykaspilo@gmail.com.

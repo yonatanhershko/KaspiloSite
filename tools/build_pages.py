@@ -37,13 +37,13 @@ ARROW = '<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" 
 SUN = '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>'
 MOON = '<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'
 
-# Hebrew spellings people search for. The brand is written קספילו; כספילו was the old spelling on this site.
+# The brand is written קספילו everywhere visitors can see. כספילו is only a search alias (schema.org alternateName, llms files).
 ALT_NAMES = ['קספילו', 'כספילו']
 
 C = {
   'he': dict(
     dir='rtl', locale='he_IL', prefix='', other='en', other_href='en/', other_label='EN', other_name='English',
-    title='קספילו (כספילו) · אפליקציה לניהול הוצאות ותקציב משותף',
+    title='קספילו · אפליקציה לניהול הוצאות ותקציב משותף',
     desc='קספילו היא אפליקציה פשוטה לניהול הוצאות ותקציב: ארנקים משותפים לזוגות ולמשפחות, יעדי חיסכון, סטטיסטיקה חודשית וזיהוי רכישות ב-Apple Pay. בלי לחבר חשבון בנק.',
     skip='דילוג לתוכן', menu='תפריט', download='הורדה', download_label='הורדה של קספילו', home_label='קספילו, לדף הבית',
     theme_dark='מעבר למצב לילה', theme_light='מעבר למצב יום', scroll='גללו', new_tab='(נפתח בחלון חדש)',
@@ -69,7 +69,6 @@ C = {
       ('מה ההבדל בין קספילו לגיליון תקציב באקסל?', 'בגיליון צריך לזכור לפתוח את הקובץ, להקליד ולסכם לבד. בקספילו רושמים הוצאה מהטלפון בשנייה, כל הוצאה משויכת לקטגוריה, הסטטיסטיקה החודשית מתעדכנת לבד, ובארנק משותף כולם רואים את אותם מספרים בזמן אמת. זה עובד גם בלי אינטרנט.'),
       ('קספילו מתאימה גם לעסק קטן או לפרילנסר?', 'אפשר לפתוח ארנק עסקי נפרד מהארנק האישי, ככה הוצאות העסק לא מתערבבות עם הבית. קספילו היא כלי מעקב, לא תוכנת הנהלת חשבונות: היא לא מפיקה חשבוניות ולא מחליפה רואה חשבון.'),
       ('איך מתחילים?', 'מורידים את קספילו מ-App Store או מ-Google Play, פותחים ארנק ראשון ורושמים הוצאה ראשונה. כל התהליך לוקח פחות מדקה, ו-14 הימים הראשונים בחינם.'),
-      ('קספילו או כספילו, איך כותבים?', 'השם הרשמי בעברית הוא קספילו, ובאנגלית Kaspilo. יש מי שכותבים כספילו, וזו אותה אפליקציה בדיוק.'),
       ('מי עומד מאחורי קספילו?', 'קספילו פותחה בישראל על ידי יונתן הרשקו, מפתח תוכנה שבנה את האפליקציה, את השרת ואת האתר. אפשר לפנות אלינו בכתובת <a href="mailto:mykaspilo@gmail.com">mykaspilo@gmail.com</a>.'),
     ],
     money_map=dict(
@@ -77,7 +76,7 @@ C = {
       text='אנחנו מזמינים אתכם לענות על שאלון קצר, ומשם להמשיך יחד לשיחת זום. נציב יעדים, נעבור על ההוצאות וההכנסות, נראה לאן הכסף הולך, ונגלה כמה באמת נשאר כל חודש. ככה נטמיע התנהלות כלכלית בריאה, ואת הכול נכניס לאפליקציה של קספילו, כדי שהמפה תישאר איתכם, ותמשיך גם אחרי השיחה.',
       button='למילוי השאלון הקצר', free='השאלון והשיחה בחינם, בלי שום תשלום.', note='שיחת זום של 30 דקות. ליווי פיננסי, לא ייעוץ.',
       stops=('שאלון קצר', 'זום', 'המפה שלכם'), alt='מסלול על מפה: שאלון קצר, שיחת זום, והמפה הכספית שלכם'),
-    side_what=('מה זה קספילו?', 'קספילו (נכתב גם כספילו) היא אפליקציה לניהול הוצאות ותקציב אישי ומשפחתי, לאייפון ולאנדרואיד: רושמים הוצאה בשנייה, רואים לאן הכסף הולך בסטטיסטיקה חודשית, וחוסכים ליעדים. בלי לחבר חשבון בנק.'),
+    side_what=('מה זה קספילו?', 'קספילו היא אפליקציה לניהול הוצאות ותקציב אישי ומשפחתי, לאייפון ולאנדרואיד: רושמים הוצאה בשנייה, רואים לאן הכסף הולך בסטטיסטיקה חודשית, וחוסכים ליעדים. בלי לחבר חשבון בנק.'),
     side_who=('למי זה מתאים?', [
       'למי שרוצה לעקוב בקלות אחר ההכנסות וההוצאות ולקבל תמונה ברורה של מצב הכסף.',
       'למי שרוצה להציב יעדי חיסכון ומטרות אישיות ולעקוב אחר ההתקדמות בדרך אליהם.',
@@ -207,7 +206,6 @@ def url(lang, page=''):
 
 def head(L, lang, page, title, desc, redirect):
   pre = L['prefix']
-  share = title.replace(' (כספילו)', '')  # link previews show the clean name; <title> carries both spellings
   # an old link ending in .html still opens: tidy the address bar to the clean one
   tidy = "if(/\\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.slice(0,-5)+location.search+location.hash);" if page else ''
   alt = f'''<link rel="canonical" href="{url(lang, page)}">
@@ -234,19 +232,19 @@ def head(L, lang, page, title, desc, redirect):
 <meta name="theme-color" content="#F5F1E8">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{'קספילו' if lang == 'he' else 'Kaspilo'}">
-<meta property="og:title" content="{share}">
+<meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url(lang, page)}">
 <meta property="og:image" content="{BASE}assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{share}">
+<meta property="og:image:alt" content="{title}">
 <meta property="og:locale" content="{L['locale']}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{share}">
+<meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{BASE}assets/og-image.jpg">
-<meta name="twitter:image:alt" content="{share}">
+<meta name="twitter:image:alt" content="{title}">
 <meta name="apple-itunes-app" content="app-id={IOS_ID}">
 <link rel="icon" href="{BASE_PATH}favicon.ico" sizes="48x48">
 <link rel="icon" href="{pre}assets/favicon-192.png" type="image/png" sizes="192x192">

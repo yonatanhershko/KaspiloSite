@@ -37,62 +37,66 @@ ARROW = '<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" 
 SUN = '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>'
 MOON = '<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'
 
+# Hebrew spellings people search for. The brand is written קספילו; כספילו was the old spelling on this site.
+ALT_NAMES = ['קספילו', 'כספילו']
+
 C = {
   'he': dict(
     dir='rtl', locale='he_IL', prefix='', other='en', other_href='en/', other_label='EN', other_name='English',
-    title='כספילו · אפליקציה לניהול הוצאות ותקציב משותף',
-    desc='כספילו היא אפליקציה פשוטה לניהול הוצאות ותקציב: ארנקים משותפים לזוגות ולמשפחות, יעדי חיסכון, סטטיסטיקה חודשית וזיהוי רכישות ב-Apple Pay. בלי לחבר חשבון בנק.',
-    skip='דילוג לתוכן', menu='תפריט', download='הורדה', download_label='הורדה של כספילו', home_label='כספילו, לדף הבית',
+    title='קספילו · אפליקציה לניהול הוצאות ותקציב משותף',
+    desc='קספילו היא אפליקציה פשוטה לניהול הוצאות ותקציב: ארנקים משותפים לזוגות ולמשפחות, יעדי חיסכון, סטטיסטיקה חודשית וזיהוי רכישות ב-Apple Pay. בלי לחבר חשבון בנק.',
+    skip='דילוג לתוכן', menu='תפריט', download='הורדה', download_label='הורדה של קספילו', home_label='קספילו, לדף הבית',
     theme_dark='מעבר למצב לילה', theme_light='מעבר למצב יום', scroll='גללו', new_tab='(נפתח בחלון חדש)',
     nav=[('how', 'ארנקים'), ('stats', 'סטטיסטיקה'), ('notify', 'התראות'), ('save', 'חיסכון'), ('faq', 'שאלות')],
-    hero=('כספילו · ניהול הוצאות בלי כאב ראש', 'כל הכסף שלך,<br><em>במקום אחד</em>.', 'כספילו היא אפליקציה לניהול הוצאות ותקציב משותף לאייפון ולאנדרואיד. רושמים הוצאה בשנייה, רואים לאן הכסף הולך, וחוסכים למה שחשוב.'),
+    hero=('קספילו · ניהול הוצאות בלי כאב ראש', 'כל הכסף שלך,<br><em>במקום אחד</em>.', 'קספילו היא אפליקציה לניהול הוצאות ותקציב משותף לאייפון ולאנדרואיד. רושמים הוצאה בשנייה, רואים לאן הכסף הולך, וחוסכים למה שחשוב.'),
     how=('ארנקים', 'אישי, משפחה <em>ועסק</em>.', 'כמה ארנקים באפליקציה אחת. משתפים ארנק עם בן או בת הזוג, וכולם רואים את אותם מספרים.', 'העבירו עכבר על הארנק. לחיצה מסובבת אותו'),
-    coins=('כל שקל נספר', 'הכסף יוצא.<br><em>כספילו ממיינת אותו.</em>', 'כל הוצאה נוחתת בקטגוריה שלה, ככה תמיד יודעים לאן הלך החודש.'),
+    coins=('כל שקל נספר', 'הכסף יוצא.<br><em>קספילו ממיינת אותו.</em>', 'כל הוצאה נוחתת בקטגוריה שלה, ככה תמיד יודעים לאן הלך החודש.'),
     stats=('סטטיסטיקה', 'לאן הלך <em>הכסף</em> החודש?', 'העבירו עכבר על עמודה'),
-    notify=('התראות חכמות', 'שילמת? <em>כספילו כבר יודעת</em>.', 'משלמים ב-Apple Pay או ב-Google Wallet, וכספילו מזהה את הרכישה ומציעה לרשום אותה בלחיצה אחת.', 'לחצו על ההתראה'),
+    notify=('התראות חכמות', 'שילמת? <em>קספילו כבר יודעת</em>.', 'משלמים ב-Apple Pay או ב-Google Wallet, וקספילו מזהה את הרכישה ומציעה לרשום אותה בלחיצה אחת.', 'לחצו על ההתראה'),
     save=('חיסכון', 'חוסכים <em>למה שחשוב</em>.', 'מגדירים יעד, מפקידים מתי שנוח, ורואים כמה נשאר. ההפקדות נשמרות בנפרד מההוצאות.', 'נחסך עד עכשיו'),
     offline=('עובד גם אופליין', 'גם <em>בלי קליטה</em>.', 'אין אינטרנט? רושמים כרגיל. כל פעולה נשמרת בתור במכשיר ומסתנכרנת לבד כשהחיבור חוזר.', 'המשיכו לגלול כדי לחזור לרשת'),
     faq_eyebrow='שאלות נפוצות', faq_title='שאלות <em>ותשובות</em>.',
     faq=[
       ('אפשר לנהל תקציב משותף עם בן או בת הזוג?', 'כן. פותחים ארנק משותף ומצרפים אליו עד שלושה אנשים, כך שכולם יכולים לעקוב ולתעד יחד את ההוצאות. בנוסף, אפשר לנהל עד ארבעה ארנקים, למשל ארנק אישי, זוגי, עסקי או לטיול.'),
       ('אפשר להגדיר יעדי חיסכון?', 'כן! אפשר ליצור יעדי חיסכון ללא הגבלה, לעקוב אחר ההתקדמות של כל אחד מהם ולראות כמה כבר חסכתם וכמה עוד נותר עד להשגת היעד. כך תוכלו להפוך את המטרות שלכם לתוכנית מעשית ולהתקדם אליהן בקצב שלכם.'),
-      ('האם כספילו מתחברת לחשבון הבנק שלי?', 'לא. כספילו לא מתחברת לחשבון הבנק. המטרה שלה היא לעזור לכם להיות מודעים יותר להתנהלות הכספית שלכם, באמצעות מעקב פשוט אחר ההכנסות, ההוצאות ויעדי החיסכון. כך תוכלו להבין לאן הכסף הולך, לזהות הרגלים ולנהל את התקציב בצורה מסודרת ונוחה.'),
-      ('האם כספילו נותנת ייעוץ פיננסי?', 'לא. כספילו היא כלי למעקב ולתכנון אישי. היא לא נותנת ייעוץ פיננסי, ייעוץ השקעות או ייעוץ מס. ההחלטות נשארות אצלכם.'),
+      ('האם קספילו מתחברת לחשבון הבנק שלי?', 'לא. קספילו לא מתחברת לחשבון הבנק. המטרה שלה היא לעזור לכם להיות מודעים יותר להתנהלות הכספית שלכם, באמצעות מעקב פשוט אחר ההכנסות, ההוצאות ויעדי החיסכון. כך תוכלו להבין לאן הכסף הולך, לזהות הרגלים ולנהל את התקציב בצורה מסודרת ונוחה.'),
+      ('האם קספילו נותנת ייעוץ פיננסי?', 'לא. קספילו היא כלי למעקב ולתכנון אישי. היא לא נותנת ייעוץ פיננסי, ייעוץ השקעות או ייעוץ מס. ההחלטות נשארות אצלכם.'),
       ('איך עובד הזיהוי האוטומטי של רכישות?', 'באייפון מגדירים פעם אחת אוטומציה באפליקציית קיצורים (Shortcuts), ומאותו רגע רכישות ב-Apple Pay נקלטות לבד. רכישות שנקלטות נרשמות במטבע הראשי. הוצאות במטבע זר אפשר להוסיף ידנית.'),
       ('האם הנתונים שלי פרטיים?', 'הנתונים נשמרים בשרת עם הרשאות שנאכפות ברמת מסד הנתונים: רק מי שחבר בארנק יכול לראות אותו.'),
       ('זה עובד גם בלי אינטרנט?', 'כן. רושמים כרגיל, הפעולות נשמרות בתור במכשיר ומסתנכרנות לבד כשהחיבור חוזר.'),
       ('באילו שפות ומכשירים?', 'עברית, אנגלית וספרדית, במצב בהיר או כהה. יש גרסה לאייפון ולאנדרואיד.'),
       ('כמה זה עולה?', 'מתחילים ב-14 ימי ניסיון בחינם, ואחר כך בוחרים מנוי חודשי או שנתי.'),
-      ('מה ההבדל בין כספילו לגיליון תקציב באקסל?', 'בגיליון צריך לזכור לפתוח את הקובץ, להקליד ולסכם לבד. בכספילו רושמים הוצאה מהטלפון בשנייה, כל הוצאה משויכת לקטגוריה, הסטטיסטיקה החודשית מתעדכנת לבד, ובארנק משותף כולם רואים את אותם מספרים בזמן אמת. זה עובד גם בלי אינטרנט.'),
-      ('כספילו מתאימה גם לעסק קטן או לפרילנסר?', 'אפשר לפתוח ארנק עסקי נפרד מהארנק האישי, ככה הוצאות העסק לא מתערבבות עם הבית. כספילו היא כלי מעקב, לא תוכנת הנהלת חשבונות: היא לא מפיקה חשבוניות ולא מחליפה רואה חשבון.'),
-      ('איך מתחילים?', 'מורידים את כספילו מ-App Store או מ-Google Play, פותחים ארנק ראשון ורושמים הוצאה ראשונה. כל התהליך לוקח פחות מדקה, ו-14 הימים הראשונים בחינם.'),
-      ('מי עומד מאחורי כספילו?', 'כספילו פותחה בישראל על ידי יונתן הרשקו, מפתח תוכנה שבנה את האפליקציה, את השרת ואת האתר. אפשר לפנות אלינו בכתובת <a href="mailto:mykaspilo@gmail.com">mykaspilo@gmail.com</a>.'),
+      ('מה ההבדל בין קספילו לגיליון תקציב באקסל?', 'בגיליון צריך לזכור לפתוח את הקובץ, להקליד ולסכם לבד. בקספילו רושמים הוצאה מהטלפון בשנייה, כל הוצאה משויכת לקטגוריה, הסטטיסטיקה החודשית מתעדכנת לבד, ובארנק משותף כולם רואים את אותם מספרים בזמן אמת. זה עובד גם בלי אינטרנט.'),
+      ('קספילו מתאימה גם לעסק קטן או לפרילנסר?', 'אפשר לפתוח ארנק עסקי נפרד מהארנק האישי, ככה הוצאות העסק לא מתערבבות עם הבית. קספילו היא כלי מעקב, לא תוכנת הנהלת חשבונות: היא לא מפיקה חשבוניות ולא מחליפה רואה חשבון.'),
+      ('איך מתחילים?', 'מורידים את קספילו מ-App Store או מ-Google Play, פותחים ארנק ראשון ורושמים הוצאה ראשונה. כל התהליך לוקח פחות מדקה, ו-14 הימים הראשונים בחינם.'),
+      ('קספילו או כספילו, איך כותבים?', 'השם הרשמי בעברית הוא קספילו, ובאנגלית Kaspilo. יש מי שכותבים כספילו, וזו אותה אפליקציה בדיוק.'),
+      ('מי עומד מאחורי קספילו?', 'קספילו פותחה בישראל על ידי יונתן הרשקו, מפתח תוכנה שבנה את האפליקציה, את השרת ואת האתר. אפשר לפנות אלינו בכתובת <a href="mailto:mykaspilo@gmail.com">mykaspilo@gmail.com</a>.'),
     ],
     money_map=dict(
       title='המפה <em>הכספית שלכם</em>.',
-      text='אנחנו מזמינים אתכם לענות על שאלון קצר, ומשם להמשיך יחד לשיחת זום. נציב יעדים, נעבור על ההוצאות וההכנסות, נראה לאן הכסף הולך, ונגלה כמה באמת נשאר כל חודש. ככה נטמיע התנהלות כלכלית בריאה, ואת הכול נכניס לאפליקציה של כספילו, כדי שהמפה תישאר איתכם, ותמשיך גם אחרי השיחה.',
+      text='אנחנו מזמינים אתכם לענות על שאלון קצר, ומשם להמשיך יחד לשיחת זום. נציב יעדים, נעבור על ההוצאות וההכנסות, נראה לאן הכסף הולך, ונגלה כמה באמת נשאר כל חודש. ככה נטמיע התנהלות כלכלית בריאה, ואת הכול נכניס לאפליקציה של קספילו, כדי שהמפה תישאר איתכם, ותמשיך גם אחרי השיחה.',
       button='למילוי השאלון הקצר', free='השאלון והשיחה בחינם, בלי שום תשלום.', note='שיחת זום של 30 דקות. ליווי פיננסי, לא ייעוץ.',
       stops=('שאלון קצר', 'זום', 'המפה שלכם'), alt='מסלול על מפה: שאלון קצר, שיחת זום, והמפה הכספית שלכם'),
-    side_what=('מה זה כספילו?', 'כספילו היא אפליקציה לניהול הוצאות ותקציב אישי ומשפחתי, לאייפון ולאנדרואיד: רושמים הוצאה בשנייה, רואים לאן הכסף הולך בסטטיסטיקה חודשית, וחוסכים ליעדים. בלי לחבר חשבון בנק.'),
+    side_what=('מה זה קספילו?', 'קספילו היא אפליקציה לניהול הוצאות ותקציב אישי ומשפחתי, לאייפון ולאנדרואיד: רושמים הוצאה בשנייה, רואים לאן הכסף הולך בסטטיסטיקה חודשית, וחוסכים ליעדים. בלי לחבר חשבון בנק.'),
     side_who=('למי זה מתאים?', [
       'למי שרוצה לעקוב בקלות אחר ההכנסות וההוצאות ולקבל תמונה ברורה של מצב הכסף.',
       'למי שרוצה להציב יעדי חיסכון ומטרות אישיות ולעקוב אחר ההתקדמות בדרך אליהם.',
       'למי שרוצה לעשות סדר בין ארנקים שונים, כמו ארנק אישי, זוגי או עסקי.',
       'למי שמחפש דרך פשוטה ונעימה לנהל את ההתנהלות הכלכלית שלו.']),
-    side_know=('כדאי לדעת', 'זיהוי רכישות ב-Apple Pay דורש הגדרה חד-פעמית של אוטומציה באפליקציית קיצורים. לאחר רכישה תישלח אליכם התראה שתאפשר לכם לתעד את ההוצאה בכספילו ולשמור על מעקב עדכני אחר ההוצאות שלכם.', 'כספילו היא לא בנק ולא נותנת ייעוץ פיננסי.'),
+    side_know=('כדאי לדעת', 'זיהוי רכישות ב-Apple Pay דורש הגדרה חד-פעמית של אוטומציה באפליקציית קיצורים. לאחר רכישה תישלח אליכם התראה שתאפשר לכם לתעד את ההוצאה בקספילו ולשמור על מעקב עדכני אחר ההוצאות שלכם.', 'קספילו היא לא בנק ולא נותנת ייעוץ פיננסי.'),
     dev=('למפתחים', 'מה יש <em>בתוך הארנק</em>?', 'מונורפו אחד: אפליקציית Expo, דשבורד ב-Next.js ו-Supabase בצד השרת. כל שינוי עובר בדיקות ובנייה ב-GitHub Actions. סכומים נשמרים כמספרים שלמים באגורות, כך ששום שקל לא מתעגל.'),
-    arch=('ארכיטקטורה', 'איך הכול <em>מתחבר</em>.', 'האפליקציה והדשבורד מדברים עם אותו Supabase. ההרשאות נאכפות במסד הנתונים עצמו, לא בקוד הלקוח.', 'תרשים הארכיטקטורה של כספילו: אפליקציית Expo ודשבורד Next.js מתחברים לאותו Supabase (התחברות, Edge Functions, API, משימות יומיות ו-PostgreSQL עם RLS). מנויים דרך RevenueCat, התראות פוש דרך Expo Push ל-APNs ול-Firebase, ובנייה ופריסה דרך GitHub Actions ו-EAS'),
+    arch=('ארכיטקטורה', 'איך הכול <em>מתחבר</em>.', 'האפליקציה והדשבורד מדברים עם אותו Supabase. ההרשאות נאכפות במסד הנתונים עצמו, לא בקוד הלקוח.', 'תרשים הארכיטקטורה של קספילו: אפליקציית Expo ודשבורד Next.js מתחברים לאותו Supabase (התחברות, Edge Functions, API, משימות יומיות ו-PostgreSQL עם RLS). מנויים דרך RevenueCat, התראות פוש דרך Expo Push ל-APNs ול-Firebase, ובנייה ופריסה דרך GitHub Actions ו-EAS'),
     facts=[('אבטחה ברמת השורה', 'מדיניות RLS על כל טבלה: אף אחד לא קורא מידע שלא שלו. טבלאות הכסף בודקות גם שיש מנוי פעיל.'),
            ('משימות מתוזמנות', 'pg_cron רץ כל יום: מנויים שפגו נסגרים, תזכורות חידוש יוצאות כפוש, והאנליטיקה מתעדכנת.'),
            ('CI/CD', 'GitHub Actions בודק כל שינוי, ו-EAS בונה את האפליקציה ל-App Store ול-Google Play.')],
     cta=('הכסף שלך, <em>סוף סוף ברור</em>.', 'מורידים, פותחים ארנק ראשון, ורושמים הוצאה ראשונה תוך פחות מדקה.'),
-    footer='© 2026 כספילו', a11y_link='הצהרת נגישות', privacy_link='פרטיות, תנאי שימוש ותמיכה', logo_alt='כספילו',
+    footer='© 2026 קספילו', a11y_link='הצהרת נגישות', privacy_link='פרטיות, תנאי שימוש ותמיכה', logo_alt='קספילו',
     store_ios='הורדה מ-App Store', store_android='הורדה מ-Google Play',
     a11y_menu=dict(open='תפריט נגישות', title='נגישות', text='הגדלת טקסט', contrast='ניגודיות גבוהה', calm='עצירת אנימציות', links='הדגשת קישורים', reset='איפוס'),
-    a11y_title='הצהרת נגישות · כספילו',
+    a11y_title='הצהרת נגישות · קספילו',
     a11y=[
       ('h1', 'הצהרת נגישות'),
-      ('p', 'אנחנו בכספילו רוצים שכל אחד ואחת יוכלו להשתמש באתר בנוחות, כולל אנשים עם מוגבלות. האתר נבנה לפי התקן הישראלי 5568, שמבוסס על הנחיות WCAG 2.0 ברמה AA.'),
+      ('p', 'אנחנו בקספילו רוצים שכל אחד ואחת יוכלו להשתמש באתר בנוחות, כולל אנשים עם מוגבלות. האתר נבנה לפי התקן הישראלי 5568, שמבוסס על הנחיות WCAG 2.0 ברמה AA.'),
       ('h2', 'מה עשינו באתר'),
       ('ul', ['אפשר לנווט בכל האתר עם המקלדת, וקישור "דילוג לתוכן" מופיע בתחילת הדף.',
               'מסגרת פוקוס ברורה מסמנת איפה נמצאים.',
@@ -112,9 +116,9 @@ C = {
       ('p', 'תאריך עדכון ההצהרה: 3 בדצמבר 2026.'),
     ],
     back='חזרה לדף הבית',
-    dev_title='למפתחים · איך כספילו בנויה',
+    dev_title='למפתחים · איך קספילו בנויה',
     stack=[('אפליקציה', 'Expo · React Native · TypeScript'), ('שרת ונתונים', 'Supabase · Postgres · RLS'), ('התראות', 'Firebase Cloud Messaging'), ('בנייה ופרסום', 'EAS · App Store · Google Play'), ('CI/CD', 'GitHub Actions: בדיקות ובנייה')],
-    dev_desc='איך כספילו בנויה: אפליקציית Expo, דשבורד Next.js ו-Supabase, עם הרשאות RLS במסד הנתונים, GitHub Actions ו-EAS.',
+    dev_desc='איך קספילו בנויה: אפליקציית Expo, דשבורד Next.js ו-Supabase, עם הרשאות RLS במסד הנתונים, GitHub Actions ו-EAS.',
   ),
   'en': dict(
     dir='ltr', locale='en_US', prefix='../', other='he', other_href='../', other_label='עב', other_name='עברית',
@@ -228,7 +232,7 @@ def head(L, lang, page, title, desc, redirect):
 {alt}
 <meta name="theme-color" content="#F5F1E8">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="{'כספילו' if lang == 'he' else 'Kaspilo'}">
+<meta property="og:site_name" content="{'קספילו' if lang == 'he' else 'Kaspilo'}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url(lang, page)}">
@@ -243,7 +247,8 @@ def head(L, lang, page, title, desc, redirect):
 <meta name="twitter:image" content="{BASE}assets/og-image.jpg">
 <meta name="twitter:image:alt" content="{title}">
 <meta name="apple-itunes-app" content="app-id={IOS_ID}">
-<link rel="icon" href="{pre}assets/logo.png" type="image/png">
+<link rel="icon" href="{BASE_PATH}favicon.ico" sizes="48x48">
+<link rel="icon" href="{pre}assets/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="{pre}assets/apple-touch-icon.png">
 <link rel="manifest" href="{pre}manifest.webmanifest">
 <script>(function(){{{tidy}var d=document.documentElement;try{{var t=localStorage.getItem('kp-theme');d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var a=JSON.parse(localStorage.getItem('kp-a11y')||'{{}}');for(var k in a)if(a[k])d.classList.add('kp-'+k);var s=localStorage.getItem('kp-lang');{lang_js}}}catch(e){{d.dataset.theme=d.dataset.theme||'light'}}}})();</script>
@@ -354,20 +359,20 @@ def jsonld(L, lang):
   data = {
     '@context': 'https://schema.org',
     '@graph': [
-      {'@type': 'Organization', '@id': BASE + '#org', 'name': 'Kaspilo', 'alternateName': 'כספילו', 'url': BASE,
+      {'@type': 'Organization', '@id': BASE + '#org', 'name': 'Kaspilo', 'alternateName': ALT_NAMES, 'url': BASE,
        'logo': {'@type': 'ImageObject', 'url': BASE + 'assets/logo.png'}, 'email': 'mykaspilo@gmail.com',
        'contactPoint': {'@type': 'ContactPoint', 'contactType': 'customer support', 'email': 'mykaspilo@gmail.com',
                         'url': PRIVACY, 'availableLanguage': ['he', 'en']},
        'foundingLocation': {'@type': 'Country', 'name': 'Israel'}, 'areaServed': 'IL',
        'sameAs': [IG, LI, STORE_IOS, STORE_ANDROID], 'founder': {'@id': BASE + '#founder'}},
       founder,
-      {'@type': 'WebSite', '@id': BASE + '#site', 'name': 'Kaspilo', 'alternateName': 'כספילו', 'url': BASE,
+      {'@type': 'WebSite', '@id': BASE + '#site', 'name': 'Kaspilo', 'alternateName': ALT_NAMES, 'url': BASE,
        'inLanguage': ['he', 'en'], 'publisher': {'@id': BASE + '#org'}},
       {'@type': 'WebPage', '@id': page + '#page', 'url': page, 'name': L['title'], 'description': L['desc'],
        'inLanguage': lang, 'isPartOf': {'@id': BASE + '#site'}, 'about': {'@id': BASE + '#app'},
        'primaryImageOfPage': BASE + 'assets/og-image.jpg', 'dateModified': UPDATED,
        'speakable': {'@type': 'SpeakableSpecification', 'cssSelector': ['h1', 'h1 + .lead', '.faq-side .bubble > p']}},
-      {'@type': 'MobileApplication', '@id': BASE + '#app', 'name': 'Kaspilo', 'alternateName': 'כספילו',
+      {'@type': 'MobileApplication', '@id': BASE + '#app', 'name': 'Kaspilo', 'alternateName': ALT_NAMES,
        'operatingSystem': 'iOS, Android', 'applicationCategory': 'FinanceApplication',
        'applicationSubCategory': 'Budgeting and expense tracking', 'description': L['desc'],
        'featureList': FEATURES[lang], 'inLanguage': ['he', 'en', 'es'], 'availableLanguage': ['he', 'en', 'es'],
@@ -596,7 +601,7 @@ def not_found():
 <title>הדף לא נמצא · Page not found · Kaspilo</title>
 <meta name="robots" content="noindex">
 <script>(function(){{try{{var t=localStorage.getItem('kp-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}}catch(e){{}}}})();</script>
-<link rel="icon" href="{BASE_PATH}assets/logo.png">
+<link rel="icon" href="{BASE_PATH}favicon.ico" sizes="48x48">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&amp;display=swap">
 <link rel="stylesheet" href="{BASE_PATH}css/site.css">
 {UMAMI}
@@ -635,7 +640,8 @@ def manifest():
     'name': 'Kaspilo', 'short_name': 'Kaspilo', 'lang': 'he', 'dir': 'rtl',
     'start_url': BASE_PATH, 'scope': BASE_PATH, 'display': 'browser',
     'background_color': '#F5F1E8', 'theme_color': '#4A7C6F',
-    'icons': [{'src': 'assets/logo.png', 'sizes': '120x120', 'type': 'image/png'},
+    'icons': [{'src': 'assets/favicon-192.png', 'sizes': '192x192', 'type': 'image/png'},
+              {'src': 'assets/logo.png', 'sizes': '120x120', 'type': 'image/png'},
               {'src': 'assets/apple-touch-icon.png', 'sizes': '180x180', 'type': 'image/png'}],
   }, ensure_ascii=False, indent=2) + '\n'
 
@@ -653,7 +659,7 @@ def robots():
 
 def llms(full=False):
   he, en = C['he'], C['en']
-  out = [f'# Kaspilo (כספילו)', '',
+  out = [f'# Kaspilo (קספילו, כספילו)', '',
          f'> {strip(en["side_what"][1])}', '',
          f'{strip(he["side_what"][1])}', '',
          '## Key facts',

@@ -7,7 +7,7 @@ const RTL = document.documentElement.dir === 'rtl';
 const MX = RTL ? 1 : -1; // English mirrors the stage: text on the left, scene on the right
 const TEXT = {
   he: {
-    cards: ['עסק', 'אישי', 'משפחה'], wallet: 'הארנק של כספילו', spin: 'לחצו כדי לסובב',
+    cards: ['עסק', 'אישי', 'משפחה'], wallet: 'הארנק של קספילו', spin: 'לחצו כדי לסובב',
   },
   en: {
     cards: ['Business', 'Personal', 'Family'], wallet: 'The Kaspilo wallet', spin: 'Click to spin',

@@ -10,6 +10,11 @@
   "theme_color": "#4A7C6F",
   "icons": [
     {
+      "src": "assets/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
       "src": "assets/logo.png",
       "sizes": "120x120",
       "type": "image/png"
